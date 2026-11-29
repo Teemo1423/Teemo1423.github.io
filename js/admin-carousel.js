@@ -4,6 +4,9 @@
     {key:'sermon',label:'2번 · 최신 설교',desc:'최신 설교 캐러셀 배경',type:'sermons',mobileField:'carouselSermonImageMobile'},
     {key:'news',label:'3번 · 교회소식',desc:'최신 교회소식 캐러셀 배경',type:'news',mobileField:'carouselNewsImageMobile'}
   ];
+  let pendingUploads=0, carouselSaving=false;
+  const changed=new Map();
+  const keys=cfg.flatMap(c=>[c.type==='site'?c.field:c.type==='sermons'?'carouselSermonImage':'carouselNewsImage',c.mobileField]);
   function latestIndex(arr){
     if(!Array.isArray(arr)||!arr.length)return -1;
     let best=0;
@@ -16,7 +19,7 @@
     return {value:site?.[key]||'',target:`site:${key}`};
   }
   function setValue(c,v,mobile=false){
-    site[imageKey(c,mobile)]=v;
+    const key=imageKey(c,mobile);site[key]=v;changed.set(key,v);
     dirty();renderCarouselEditor();
   }
   window.renderCarouselEditor=function(){
@@ -24,7 +27,7 @@
     const field=(c,i,mobile)=>{const r=refFor(c,mobile),v=r.value,ratio=mobile?'1:1 (1080 × 1080px)':'16:9 (1920 × 1080px)';
       const display=v||(!mobile?'':refFor(c,false).value);
       const preview=display?`background-image:url("${esc(display)}")`:'';
-      return `<div class="carousel-device"><div class="slot-head"><b>${mobile?'📱 모바일 이미지':'🖥️ PC 이미지 · 가로형'}</b><span>${ratio}</span></div><div class="slot-preview" style="${preview};aspect-ratio:${mobile?'1/1':'16/9'};height:auto;background-size:cover;background-position:center"></div><label>${mobile?'모바일 이미지 경로 (비우면 PC 이미지 사용)':'PC 이미지 경로'}</label><input value="${esc(v)}" placeholder="${mobile?'미등록 시 PC 이미지 사용':'이미지 경로'}" oninput="carouselSet(${i},this.value,${mobile})"><div class="slot-actions"><button class="ghost" onclick="carouselPick(${i},${mobile})">기존 이미지</button><button onclick="carouselUpload(${i},${mobile})">새 이미지</button><button class="ghost" onclick="carouselClear(${i},${mobile})">비우기</button></div></div>`;
+      return `<div class="carousel-device"><div class="slot-head"><b>${mobile?'📱 모바일 이미지':'🖥️ PC 이미지 · 가로형'}</b><span>${ratio}</span></div><div class="slot-preview" style="${preview};aspect-ratio:${mobile?'1/1':'16/9'};height:auto;background-size:cover;background-position:center"></div><label>${mobile?'모바일 이미지 경로 (비우면 PC 이미지 사용)':'PC 이미지 경로'}</label><input value="${esc(v)}" placeholder="${mobile?'미등록 시 PC 이미지 사용':'이미지 경로'}" onchange="carouselSet(${i},this.value,${mobile})"><div class="slot-actions"><button class="ghost" onclick="carouselPick(${i},${mobile})">기존 이미지</button><button onclick="carouselUpload(${i},${mobile})">새 이미지</button><button class="ghost" onclick="carouselClear(${i},${mobile})">비우기</button></div></div>`;
     };
     box.innerHTML=cfg.map((c,i)=>`<article class="slot-card" style="width:100%;max-width:none"><h3>${c.label}</h3><p class="hint">${c.desc}</p><div class="carousel-device-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px">${field(c,i,false)}${field(c,i,true)}</div></article>`).join('');
   };
@@ -33,14 +36,43 @@
   const oldSaveCurrent=window.saveCurrent;
   if(typeof oldSaveCurrent==='function')window.saveCurrent=async function(...args){
     if(currentPage!=='carousel')return oldSaveCurrent.apply(this,args);
-    try{status('캐러셀 저장 중...');await saveSite();clean();status('캐러셀 저장 완료.')}catch(e){status('저장 실패: '+e.message,false)}
+    return saveCarousel();
+  };
+  async function saveCarousel(){
+    if(pendingUploads||carouselSaving){status('이미지 업로드 또는 저장 중입니다. 완료 후 다시 저장해주세요.',false);return}
+    carouselSaving=true;
+    try{
+      status('캐러셀 서버 저장 및 검증 중...');
+      const edits=new Map(changed);
+      const latest=await getJson('content/site.json');
+      for(const [key,value] of edits)latest[key]=value;
+      if(edits.size)await putJson('content/site.json',latest,'CMS: save independent carousel images');
+      const verified=await getJson('content/site.json');
+      for(const key of keys)if((verified[key]||'')!==(latest[key]||''))throw new Error(key+' 서버 저장값 불일치');
+      for(const [key,value] of edits)if(changed.get(key)===value)changed.delete(key);
+      for(const key of keys)if(!changed.has(key))site[key]=verified[key]||'';
+      renderCarouselEditor();
+      if(changed.size){dirty();status('추가 변경사항이 있습니다. 다시 저장해주세요.',false)}
+      else{clean();status('캐러셀 저장 완료 · PC/모바일 6개 서버 경로 검증 완료')}
+    }catch(e){dirty();status('저장 실패: '+e.message,false)}finally{carouselSaving=false}
+  }
+  const oldSaveSite=saveSite;
+  saveSite=async function(){
+    if(pendingUploads||carouselSaving)throw new Error('캐러셀 업로드 또는 저장 중입니다.');
+    const latest=await getJson('content/site.json');
+    for(const key of keys)if(!changed.has(key))site[key]=latest[key]||'';
+    for(const [key,value] of changed)site[key]=value;
+    await oldSaveSite();
+    const verified=await getJson('content/site.json');
+    for(const key of keys)if((verified[key]||'')!==(site[key]||''))throw new Error(key+' 서버 저장값 불일치');
+    changed.clear();
   };
   window.carouselPick=(i,mobile=false)=>{const r=refFor(cfg[i],mobile);if(r.target)openMediaPicker(r.target)};
   window.carouselClear=(i,mobile=false)=>setValue(cfg[i],'',mobile);
   window.carouselUpload=(i,mobile=false)=>{
     const c=cfg[i],r=refFor(c,mobile);if(!r.target)return;
     const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-    inp.onchange=async()=>{const f=inp.files?.[0];if(!f)return;try{status('캐러셀 이미지 업로드 중...');const p=await uploadBlob(await canvasJpeg(f),f.name);setValue(c,p,mobile);await loadImages();status('캐러셀 이미지 적용 완료. 저장을 눌러주세요.')}catch(e){status('업로드 실패: '+e.message,false)}};
+    inp.onchange=async()=>{const f=inp.files?.[0];if(!f)return;if(carouselSaving){status('저장 중입니다. 다시 선택해주세요.',false);return}pendingUploads++;try{status('캐러셀 이미지 업로드 중...');const p=await uploadBlob(await canvasJpeg(f),f.name);setValue(c,p,mobile);await loadImages();status('캐러셀 이미지 적용 완료. 저장을 눌러주세요.')}catch(e){status('업로드 실패: '+e.message,false)}finally{pendingUploads--}};
     inp.click();
   };
   function openCarousel(){
@@ -63,7 +95,7 @@
     const oldSelect=window.selectMedia;
     if(typeof oldSelect==='function'&&!window.__carouselSelectWrapped){
       window.__carouselSelectWrapped=true;
-      window.selectMedia=function(path){oldSelect(path);setTimeout(renderCarouselEditor,0)};
+      window.selectMedia=function(path){const key=pickerTarget.startsWith('site:')?pickerTarget.slice(5):'';oldSelect(path);if(keys.includes(key))changed.set(key,path);setTimeout(renderCarouselEditor,0)};
     }
     const oldLoadAll=window.loadAll;
     if(typeof oldLoadAll==='function'&&!window.__carouselLoadWrapped){
