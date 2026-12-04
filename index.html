@@ -591,7 +591,7 @@ html.msc-christmas .kicker{color:#873d42}
 html.msc-christmas .feature-card:not(.emphasis),html.msc-christmas .visual-card,html.msc-christmas .home-newcomer-card,html.msc-christmas .connect-card{border-color:#d6c4a1!important;background-color:#fffdf8!important}
 html.msc-christmas .feature-card.emphasis{border-color:#b99a5c!important}
 html.msc-christmas .soft{background-color:#eee8db!important}
-html.msc-christmas .home-sermon-links a{background:#fffdf8!important;border:1px solid #d6c4a1!important;color:#143e32!important}
+html.msc-christmas .home-sermon-links a:not(#homeSermonVideo){background:#fffdf8!important;border:1px solid #d6c4a1!important;color:#143e32!important}
 html.msc-christmas #homeSharing,html.msc-christmas #homeSchoolNews{background:#143e32!important;border-color:#b99a5c!important;color:#fff8e8!important}
 html.msc-christmas #homeSchoolNews{background:#873d42!important}
 html.msc-christmas #homeSharing span,html.msc-christmas #homeSchoolNews span{color:#fff8e8!important}
@@ -620,9 +620,9 @@ html.msc-christmas .site-footer::before{content:"";position:absolute;left:0;righ
  html.msc-christmas body.compact-preview :is(.feature-card,.home-newcomer-card,.connect-card,.quick-menu,.schedule,.visual-card)::before{height:9px;background-size:66px 11px;left:7px;right:7px}
 }
 </style><style id="msc-feature-tree-style">html.msc-christmas .site-header .season-line{min-height:43px!important;gap:9px!important;padding:4px 10px 12px!important}html.msc-christmas .site-header .season-line::before{content:none!important;display:none!important}</style><style id="christmas-sermon-video-contrast">
-/* Preserve the seasonal ivory card and restore contrast for all video link contents. */
-html.msc-christmas body.compact-preview #homeSermonVideo>span:first-child{display:grid!important;place-items:center!important;background:#e5eee5!important;color:#245d43!important;opacity:1!important;visibility:visible!important}
-html.msc-christmas body.compact-preview #homeSermonVideo>span:nth-child(2){color:#143e32!important}
-html.msc-christmas body.compact-preview #homeSermonVideo>small{color:#52675b!important;opacity:1!important}
-html.msc-christmas body.compact-preview #homeSermonVideo::after{color:#526f5d!important;opacity:1!important}
+html.msc-christmas body.compact-preview #homeSermonVideo{background:linear-gradient(135deg,#32735a,#1e4d3a)!important;color:#fff!important;border-color:#285d48!important}
+html.msc-christmas body.compact-preview #homeSermonVideo>span:first-child{display:grid!important;place-items:center!important;background:rgba(255,255,255,.16)!important;color:#fff!important;opacity:1!important;visibility:visible!important}
+html.msc-christmas body.compact-preview #homeSermonVideo>span:nth-child(2){color:#fff!important}
+html.msc-christmas body.compact-preview #homeSermonVideo>small{color:#e5f1e8!important;opacity:1!important}
+html.msc-christmas body.compact-preview #homeSermonVideo::after{color:#e1f3e8!important;opacity:1!important}
 </style></body></html>
