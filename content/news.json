@@ -246,7 +246,7 @@
     "category": "story",
     "image": "/assets/uploads/osaka-spring-lecture-2014.jpg",
     "sortOrder": 0,
-    "externalUrl": "iotu.org",
+    "externalUrl": "https://iotu.org",
     "imageCredit": "이미지 출처: 오사카신학대학교"
   },
   {
@@ -259,6 +259,6 @@
     "image": "/assets/uploads/1797361474985-IMG_0987.jpg",
     "sortOrder": 99,
     "imageCredit": "이미지 출처: 용인노회 주일학교연합회",
-    "externalUrl": "www.yongin21.com"
+    "externalUrl": "https://www.yongin21.com"
   }
 ]
