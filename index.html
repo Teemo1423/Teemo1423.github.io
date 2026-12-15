@@ -683,4 +683,4 @@ html.msc-christmas body.compact-preview .home-sermon-links>:is(#homeSermonVideo,
   let timer;function sync(){clearTimeout(timer);const remaining=end-Date.now();if(remaining<=0){el.remove();style.remove();window.removeEventListener('pageshow',sync);document.removeEventListener('visibilitychange',sync);return}timer=setTimeout(sync,Math.min(remaining,30000))}
   window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);sync();
 })();
-</script></body></html>
+</script><script src="/js/msc-view-config.js?v=1"></script><script src="/js/msc-view-counts.js?v=1" defer></script></body></html>
