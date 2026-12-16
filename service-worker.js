@@ -1,66 +1,20 @@
-const CACHE_NAME = 'mohyeonsomang-pwa-v18-unified-nav';
-const APP_SHELL = [
-  '/app-download.html',
-  '/app-logo.svg',
-  '/css/church.css',
-  '/js/site-data.js',
-  '/js/nav-dropdowns.js',
-  '/content/site.json',
-  '/content/sermons.json',
-  '/content/news.json',
-  '/favicon.svg',
-  '/apple-touch-icon-v2.png',
-  '/assets/site/logo.png'
-];
-
-const STANDALONE_CSS = `\n@media (display-mode: standalone){\n  .mobile-app-link,\n  .home-app-cta-wrap,\n  .nav-app-install{display:none!important;}\n}\n`;
-
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).catch(() => null));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
-  );
-  self.clients.claim();
-});
-
+const CACHE_NAME = 'mohyeonsomang-pwa-v19-fresh-pages';
+const STANDALONE_CSS = '\n@media (display-mode: standalone){.mobile-app-link,.home-app-cta-wrap,.nav-app-install{display:none!important;}}';
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', event => event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('mohyeonsomang-pwa-')&&key!==CACHE_NAME)await caches.delete(key);}await self.clients.claim();})()));
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-
-  const url = new URL(event.request.url);
-  if (url.origin === self.location.origin && url.pathname === '/css/church.css') {
-    event.respondWith(
-      fetch(event.request)
-        .then(async response => {
-          const css = await response.text();
-          const patched = new Response(css + STANDALONE_CSS, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: {'Content-Type':'text/css; charset=utf-8'}
-          });
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, patched.clone())).catch(() => null);
-          return patched;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
+ const req=event.request,url=new URL(req.url);
+ if(req.method!=='GET'||url.origin!==self.location.origin)return;
+ const fresh=req.mode==='navigate'||/\.(html|css|js|json)$/.test(url.pathname)||url.pathname==='/';
+ event.respondWith((async()=>{
+  try{
+   let response=await fetch(req,{cache:fresh?'no-store':'default'});
+   if(response.ok&&url.pathname==='/css/church.css'){response=new Response(await response.text()+STANDALONE_CSS,{headers:{'Content-Type':'text/css; charset=utf-8'}});}
+   if(response.ok&&!fresh){try{await (await caches.open(CACHE_NAME)).put(req,response.clone());}catch{}}
+   return response;
+  }catch(err){
+   if(!fresh){const cached=await caches.match(req);if(cached)return cached;}
+   return new Response(req.mode==='navigate'?'인터넷 연결을 확인한 후 다시 시도해 주세요.':'Network unavailable',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
   }
-
-  if (url.origin === self.location.origin && (url.pathname === '/content/news.json' || url.pathname === '/admin.html' || url.pathname === '/index.html' || url.pathname === '/' || url.pathname.startsWith('/js/admin') || url.pathname === '/' || url.pathname === '/index.html' || url.pathname.endsWith('.html'))) {
-    event.respondWith(fetch(new Request(event.request, {cache:'no-store'})).catch(() => caches.match(event.request).then(cached => cached || caches.match('/'))));
-    return;
-  }
-
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => null);
-        return response;
-      })
-      .catch(() => caches.match(event.request).then(cached => cached || caches.match('/')))
-  );
+ })());
 });
