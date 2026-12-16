@@ -71,5 +71,6 @@
   "carouselSermonImageMobile": "/assets/uploads/1797145089218-7DFD9698-6E74-4CC1-9B04-1F8430B340E2.jpg",
   "carouselNewsImageMobile": "/assets/uploads/1797144071271-415E824F-CE29-4244-9875-8A98C2C065EA.jpg",
   "carouselNewsImage": "/assets/uploads/1797144064297-CDB40A24-D2BA-43D1-B952-810C1C7E71F5.jpg",
-  "ga4MeasurementId": ""
+  "ga4MeasurementId": "",
+  "ga4ConsentMeasurementId": "G-E1ZJBMCV75"
 }
