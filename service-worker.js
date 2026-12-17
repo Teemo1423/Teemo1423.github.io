@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mohyeonsomang-pwa-v19-fresh-pages';
+const CACHE_NAME = 'mohyeonsomang-pwa-v20-facilities-menu';
 const STANDALONE_CSS = '\n@media (display-mode: standalone){.mobile-app-link,.home-app-cta-wrap,.nav-app-install{display:none!important;}}';
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('mohyeonsomang-pwa-')&&key!==CACHE_NAME)await caches.delete(key);}await self.clients.claim();})()));
