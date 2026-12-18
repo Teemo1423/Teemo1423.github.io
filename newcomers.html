@@ -53,4 +53,73 @@
 <div class="nc-contact"><a class="nc-chat" href="https://pf.kakao.com/_BYtgG" target="_blank" rel="noopener"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6 2 1 5.8 1 10.5c0 3 2.1 5.7 5.4 7.2L5 22l5.3-3.1 1.7.1c6 0 11-3.8 11-8.5S18 2 12 2Z"/></svg>카카오톡으로 문의</a>
 <div class="nc-shortcuts"><a href="/visit.html"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>오시는 길</a>
 <a href="/facilities.html?floor=1"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V4l10-2v19M16 5h3v16M13 12v1"/></svg>1층 새가족실</a>
-<a href="/"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>홈으로</a></div></div></div></div></section></main><footer class="site-footer"></footer><script src="/js/nav-dropdowns.js?v=1218-details"></script></body></html>
+<a href="/"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>홈으로</a></div></div></div></div></section></main><footer class="site-footer"></footer><script src="/js/nav-dropdowns.js?v=1218-details"></script><style>
+@media(prefers-reduced-motion:no-preference){
+ .nc-hero>.container{transition:transform .38s cubic-bezier(.18,.76,.24,1)}
+ .nc-hero>.container.nc-tilting{transform:perspective(1250px) rotateX(var(--nc-x)) rotateY(var(--nc-y));transition-duration:.14s}
+}
+.nc-paper{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:990}
+.nc-paper i{position:absolute;width:5px;height:9px;border-radius:1px}
+</style>
+<script>
+(()=>{
+ const card=document.querySelector('.nc-hero>.container');
+ if(!card||!window.PointerEvent||!Element.prototype.animate)return;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const photo=card.querySelector('.nc-photo'), guide=card.querySelector('.nc-actions a');
+ let timer, layer, last=-Infinity;
+ function reset(){clearTimeout(timer);card.classList.remove('nc-tilting')}
+ function tilt(e){
+   if(reduced.matches||!e.isPrimary)return;
+   const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.setProperty('--nc-x',(-y*5).toFixed(2)+'deg');
+   card.style.setProperty('--nc-y',(x*(r.width>700?5:8)).toFixed(2)+'deg');
+   card.classList.add('nc-tilting');
+ }
+ card.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e)});
+ card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')reset()});
+ photo.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse')return;
+   reset();tilt(e);timer=setTimeout(reset,420);
+ },{passive:true});
+ card.addEventListener('pointercancel',reset);
+ function burst(anchor){
+   if(reduced.matches||performance.now()-last<900||document.hidden)return;
+   last=performance.now();
+   const r=anchor.getBoundingClientRect();
+   const root=document.createElement('div');
+   root.className='nc-paper';root.setAttribute('aria-hidden','true');
+   layer?.remove();layer=root;document.body.append(root);
+   const colors=['#c59639','#499675','#efab86','#f5d676','#70b7b2'];
+   for(let i=0;i<30;i++){
+     const p=document.createElement('i'),side=i%2?1:-1;
+     const dx=side*(15+Math.random()*Math.min(142,innerWidth*.31));
+     const rise=60+Math.random()*90, spin=side*(180+Math.random()*420);
+     p.style.cssText='left:'+(r.left+r.width/2+side*Math.min(48,r.width*.28))+'px;top:'+(r.top+5)+'px;background:'+colors[i%5];
+     root.append(p);
+     const frames=Array.from({length:17},(_,j)=>{
+       const t=j/16;
+       return {transform:'translate('+dx*(1-(1-t)**2)+'px,'+(-4*rise*t*(1-t)+42*t*t)+'px) rotate('+spin*t+'deg) rotateY('+720*t+'deg)',opacity:Math.min(1,(1-t)*3)};
+     });
+     p.animate(frames,{duration:740+Math.random()*310,fill:'forwards'});
+   }
+   setTimeout(()=>root.remove(),1100);
+ }
+ photo.addEventListener('click',()=>burst(card.querySelector('.nc-arrival h2 span')));
+ guide.addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary)burst(guide)},{passive:true});
+ guide.addEventListener('click',e=>{if(!e.detail)burst(guide)});
+ function clear(){reset();layer?.remove()}
+ window.addEventListener('pagehide',clear);
+ window.addEventListener('blur',reset);
+ reduced.addEventListener?.('change',clear);
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     if(entries.some(e=>e.intersectionRatio>=.9)&&!document.body.classList.contains('opened')){
+       observer.disconnect();burst(card.querySelector('.nc-arrival h2 span'));
+     }
+   },{threshold:.9});
+   observer.observe(card.querySelector('.nc-arrival h2'));
+ }
+})();
+</script></body></html>
