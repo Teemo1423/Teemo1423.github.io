@@ -16,7 +16,19 @@
       if(q('minSchedule'))q('minSchedule').textContent=x.schedule||'-';
       if(q('minPlace'))q('minPlace').textContent=x.place||'-';
       if(q('minLeader'))q('minLeader').textContent=x.leader||'-';
-      if(q('minContact')){q('minContact').textContent=x.contact||'교회로 문의';q('minContactRow').hidden=!x.contact;}
+      const contact=q('minContact');
+      if(contact){
+        const phone=String(x.contact||'').trim();
+        contact.textContent=phone||'교회로 문의';
+        q('minContactRow').hidden=!phone;
+        if(['men-mission','women-mission'].includes(slug)&&/^010-?\d{4}-?\d{4}$/.test(phone)){
+          const link=document.createElement('a');
+          link.href='tel:'+phone.replace(/-/g,'');
+          link.textContent=phone;
+          link.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap';
+          contact.replaceChildren(link);
+        }
+      }
       if(q('minScripture')){q('minScripture').textContent=x.scripture||'';q('minScriptureWrap').hidden=!x.scripture;}
       if(q('minActivities'))q('minActivities').innerHTML=nl(x.activities||'');
       if(q('minPrayer'))q('minPrayer').textContent=x.prayer||'';
