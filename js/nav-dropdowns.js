@@ -269,7 +269,24 @@ addEventListener('scroll',()=>{if(scrollY>80)$('header').classList.add('slim');i
 $('.top').onclick=()=>{scrollTo({top:0});$('.logo').focus({preventScroll:true})};
 
 }
-  function run(){
+  function blendLogoBackground(){
+ const selector='img[src*="/assets/site/logo.png"]';
+ const source=new Image();
+ source.onload=()=>{try{
+ const canvas=document.createElement('canvas');canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,0,0);
+ const w=canvas.width,h=canvas.height,im=ctx.getImageData(0,0,w,h),d=im.data,seen=new Uint8Array(w*h),queue=[];
+ const add=(x,y)=>{if(x<0||y<0||x>=w||y>=h)return;const p=y*w+x,i=p*4;if(seen[p])return;seen[p]=1;const lo=Math.min(d[i],d[i+1],d[i+2]),hi=Math.max(d[i],d[i+1],d[i+2]);if(lo>=220&&hi-lo<=28){queue.push(p);d[i+3]=0}};
+ for(let x=0;x<w;x++){add(x,0);add(x,h-1)}for(let y=0;y<h;y++){add(0,y);add(w-1,y)}
+ for(let k=0;k<queue.length;k++){const p=queue[k],x=p%w,y=Math.floor(p/w);add(x-1,y);add(x+1,y);add(x,y-1);add(x,y+1)}
+ ctx.putImageData(im,0,0);const url=canvas.toDataURL('image/png');
+ const apply=()=>document.querySelectorAll(selector).forEach(img=>{img.src=url;img.style.setProperty('background','transparent','important')});
+ apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
+ }catch(e){console.warn('Logo background cleanup skipped',e)}};
+ source.src='/assets/site/logo.png';
+ }
+ function run(){
+ blendLogoBackground();
  const home=document.body.classList.contains('somang-home');
  if(home||document.querySelector('link[href*="somang-v2.css"]')){
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
