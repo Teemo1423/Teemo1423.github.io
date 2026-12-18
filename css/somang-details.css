@@ -141,7 +141,7 @@ body[data-msc][data-ministry-slug],body[data-msc=sarangbang]{--mp:var(--tone)}
 /* Visit */
 [data-msc=visit] .visit-grid{gap:22px;align-items:start}
 [data-msc=visit] :is(.location-card,.channel-card){border:var(--edge);box-shadow:var(--lift);border-radius:22px}
-[data-msc=visit] .location-photo{position:relative;min-height:200px}
+[data-msc=visit] .location-photo{position:relative;width:100%;box-sizing:border-box}
 [data-msc=visit] .location-photo .msc-address-pin{position:absolute;left:20px;bottom:18px;background:#fffdf6;color:#184638;padding:9px 15px;border-radius:22px;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:750}
 [data-msc=visit] .location-copy{padding:clamp(18px,3vw,32px)}
 [data-msc=visit] .location-copy p{word-break:keep-all;line-height:1.7;margin:10px 0}
