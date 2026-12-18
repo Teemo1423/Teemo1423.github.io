@@ -223,7 +223,7 @@
 function unifyPageHero(){
 const slug=location.pathname.split('/').pop();
 const labels={'about.html':'ABOUT OUR CHURCH','staff.html':'SENIOR PASTOR','serving.html':'SERVING TOGETHER','visit.html':'LOCATION','news.html':'CHURCH NEWS','newcomers.html':'FIRST VISIT','sunday-school-news.html':'SUNDAY SCHOOL NEWS','sarangbang-sharing.html':'CELL GROUP SHARING'};
-const allowed=new Set([...Object.keys(labels),'worship.html','transport.html','sermons.html','weekly-meditation.html','sarangbang.html','sunday-school.html','young-adults.html','men-mission.html','women-mission.html','choir.html','gallery.html']);
+const allowed=new Set([...Object.keys(labels),'worship.html','transport.html','sermons.html','weekly-meditation.html','sarangbang.html','sunday-school.html','young-adults.html','men-mission.html','women-mission.html','choir.html','gallery.html','mission-support.html']);
 if(!allowed.has(slug))return;
 const main=document.querySelector('main');if(!main)return;
 let hero=main.querySelector('.page-hero,.ministry-hero,.content-hero,.transport-hero,.nc-hero,.ss-hero');
@@ -270,7 +270,7 @@ $('.top').onclick=()=>{scrollTo({top:0});$('.logo').focus({preventScroll:true})}
 
 }
   function blendLogoBackground(){
- const selector='img[src*="/assets/site/logo.png"]';
+ const selector='img[src*="/assets/site/logo.png"]:not(header .logo img)';
  const source=new Image();
  source.onload=()=>{try{
  const canvas=document.createElement('canvas');canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
