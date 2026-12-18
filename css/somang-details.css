@@ -93,10 +93,10 @@ body[data-msc][data-ministry-slug],body[data-msc=sarangbang]{--mp:var(--tone)}
 /* Notice and media lists */
 [data-msc=news] .news-board,[data-msc=sermons] .sermon-board{background:transparent;border:0;box-shadow:none}
 [data-msc=news] .news-row,[data-msc=sermons] .sermon-row{background:white;border-radius:20px;border:var(--edge);box-shadow:var(--lift);margin:0 0 14px;overflow:hidden;scroll-margin-top:100px}
-[data-msc=news] .news-row.latest{border-color:#adc5b7;background:linear-gradient(120deg,#edf6ed,#fff)}
+
 [data-msc=news] .news-head,[data-msc=sermons] .sermon-head{background:transparent;padding:22px;grid-template-columns:116px minmax(0,1fr) 38px;gap:16px;box-sizing:border-box}
 [data-msc=news] .news-date,[data-msc=sermons] .sermon-date{width:fit-content;background:#ecf3ed;color:#2a5747;font:700 12px/1.5 system-ui;letter-spacing:.015em;padding:5px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
-[data-msc=news] .latest .news-date{background:#205342;color:#fff}
+
 .msc-tag{display:inline-block;vertical-align:middle;font:700 11px/1.5 system-ui;letter-spacing:0;padding:3px 7px;border-radius:6px;color:#765422;background:#faf0d9;margin-right:7px}
 [data-msc=news] .news-title,[data-msc=sermons] .sermon-title-wrap{min-width:0}
 [data-msc=news] .news-title h3,[data-msc=sermons] .sermon-title-wrap strong{font-size:clamp(17px,2vw,21px);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
