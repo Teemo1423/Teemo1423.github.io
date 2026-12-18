@@ -313,3 +313,78 @@ $('.top').onclick=()=>{scrollTo({top:0});$('.logo').focus({preventScroll:true})}
  const pwa=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;document.body.classList.toggle('church-pwa-mode',pwa);injectStyles();normalizeBrand();document.querySelector('.home-app-cta-wrap')?.remove();document.querySelectorAll('.mobile-menu-toggle,.nav-backdrop').forEach(x=>x.remove());document.querySelectorAll('.navlinks').forEach(buildDesktop);replaceQuickIcons();injectMobileAppLink();ensureFooter();injectBottomNav();loadCommonImageAdjust();loadCommonSeo();loadGa4();loadChannelPopup();loadContentEnhancements();unifyPageHero();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 function ensureFacilitiesMenu(){if(!location.pathname.endsWith('/menu.html'))return;const link=document.querySelector('.menu-children a[href="/newcomers.html"]');if(link&&!link.parentElement.querySelector('a[href="/facilities.html"]')){const a=document.createElement('a');a.href='/facilities.html';a.textContent='시설 안내';link.after(a)}}ensureFacilitiesMenu();})();
+// Christmas 2026. The invitation and the public site share the same KST cutoff.
+(() => {
+  const start = Date.parse('2026-12-18T00:00:00+09:00');
+  const end = Date.parse('2026-12-26T00:00:00+09:00');
+  let timer, host, style;
+  function mount() {
+    const header = document.querySelector('body > header');
+    if (!header || document.getElementById('msc-advent')) return;
+    host = document.createElement('div');
+    host.id = 'msc-advent';
+    const root = host.attachShadow({mode:'open'});
+    const tree = `<svg aria-hidden="true" viewBox="0 0 46 52" width="42" height="48">
+      <path fill="#f8d788" d="m23 0 2 5 5 .4-4 3.6 1.2 5-4.2-2.7-4.2 2.7L20 9l-4-3.6 5-.4Z"/>
+      <path fill="#ffd58e" d="M21 41h4v9h-4z"/>
+      <path fill="#6fa988" stroke="#b4d1a7" stroke-linejoin="round" d="M23 10 12 25l5-1L7 35l7-1L3 46q20-4 40 0L32 34l7 1-10-11 5 1Z"/>
+      <path stroke="#ffe2a4" fill="none" stroke-width="1.5" d="M15 22q5 4 15 0M11 31q11 6 22-1M8 41q14 5 29-2"/>
+      <g fill="#ca4245" stroke="#ffcf9f" stroke-width=".8"><circle cx="22" cy="24" r="2.6"/><circle cx="29" cy="33" r="2.5"/><circle cx="16" cy="40" r="2.7"/></g></svg>`;
+    const lights = `<svg class="lights" aria-hidden="true" viewBox="0 0 300 52" preserveAspectRatio="none">
+      <path d="M0 4 Q75 44 150 4 Q225 44 300 4" fill="none" stroke="#c5a769"/>
+      ${[15,43,75,107,135,165,193,225,257,285].map((x,i)=>{
+        const t=x%150/150,y=4+80*t*(1-t);
+        return '<g transform="translate('+x+' '+y+')"><path d="M0 0v6" stroke="#efd090"/><ellipse cy="8" rx="2.7" ry="4.2" fill="'+['#ffdb88','#ef8173','#fff2bd'][i%3]+'"/></g>';
+      }).join('')}</svg>`;
+    root.innerHTML = `<style>
+      :host{display:block;position:relative;margin:0;padding:0}
+      a{display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;min-height:56px;gap:16px;color:#fff9e9;text-decoration:none;background:linear-gradient(105deg,#103c32,#205343 50%,#103c32);box-shadow:inset 0 1px #c6aa72,inset 0 -1px #c6aa72;font:600 16px/1.4 SUIT,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.025em}
+      a:focus-visible{outline:3px solid #ffe299;outline-offset:-4px}
+      a:hover b{text-decoration:underline;text-underline-offset:4px}
+      strong{font:700 19px/1.35 "Nanum Myeongjo","Batang",serif;letter-spacing:.02em}
+      b{font-size:14px;font-weight:650;color:#ffdf9f;border-left:1px solid #ffe0aa70;padding-left:16px}
+      .lights{position:absolute;left:0;top:0;width:min(31%,calc(50% - 245px));height:49px;z-index:-1;filter:drop-shadow(0 1px 4px #ffd77a80)}
+      .lights:last-child{left:auto;right:0;transform:scaleX(-1)}
+      .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:990}
+      i{position:absolute;top:-24px;color:#fff;font:normal 17px/1 sans-serif;text-shadow:0 0 3px #467f8b99;animation:fall 14s linear infinite;opacity:.76}
+      @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(7px,52vh) rotate(100deg)}100%{transform:translate(-4px,calc(100vh + 50px)) rotate(220deg)}}
+      @media(max-width:700px){a{min-height:51px;gap:10px}strong{font-size:16px}b{font-size:13px;padding-left:10px}.lights{display:none}svg{width:32px;height:40px}i:nth-child(n+9){display:none}}
+      @media(max-width:440px){a{display:grid;grid-template-columns:38px auto 38px;grid-template-rows:auto auto;column-gap:21px;row-gap:0;text-align:center;padding:5px 0;min-height:44px}.lights{display:block;width:calc(50% - 122px);height:37px;overflow:visible}.lights ellipse{rx:8px}.lights g:nth-child(even){display:none}a svg:not(.lights){grid-row:1/3}a svg:nth-last-child(2){grid-column:3}strong,b{grid-column:2}b{border:0;padding:0;font-size:12px}strong{align-self:end}b{align-self:start}}
+      @media(prefers-reduced-motion:reduce),print{.snow{display:none}i{animation:none}}
+      @media print{:host{display:none}}
+    </style>
+    <a href="/christmas-invitation-2026.html">${lights}${tree}<strong>기쁘다 구주 오셨네</strong><b>12.25 성탄절 초대장 ›</b>${tree}${lights}</a>
+    <div class="snow" aria-hidden="true"></div>`;
+    const snow=root.querySelector('.snow');
+    for(let n=0;n<16;n++){
+      const flake=document.createElement('i');
+      flake.textContent='❄︎';
+      flake.style[n%2?'right':'left']='calc(3px + '+((n*7)%13)*0.17+'vw)';
+      flake.style.fontSize=(11+n%4*2)+'px';
+      flake.style.animationDuration=(11+n%6)+'s';
+      flake.style.animationDelay=(-(n*5.31)%13)+'s';
+      snow.append(flake);
+    }
+    style=document.createElement('style');
+    style.textContent='.somang-home .season-link{display:none!important}body footer.v2foot,.somang-home footer{border-top:3px solid #c7a165}';
+    document.head.append(style);
+    header.after(host);
+  }
+  function sync(){
+    clearTimeout(timer);
+    const now=Date.now();
+    if(now>=start && now<end){
+      if(!host) mount();
+    }else{
+      host?.remove();style?.remove();host=style=null;
+      if(now>=end){
+        const old=document.querySelector('.somang-home .season-link');
+        if(old) old.hidden=true;
+      }
+    }
+    if(now<end)timer=setTimeout(sync,Math.min(3600000,(now<start?start:end)-now));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',sync);
+})();
