@@ -388,3 +388,100 @@ function ensureFacilitiesMenu(){if(!location.pathname.endsWith('/menu.html'))ret
   window.addEventListener('pageshow',sync);
   document.addEventListener('visibilitychange',sync);
 })();
+
+// Micro-interactions: enhance existing controls without changing navigation or board state.
+(() => {
+  if (window.__mscMicroMotion) return;
+  window.__mscMicroMotion = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const style = document.createElement('style');
+  style.id = 'msc-micro-motion';
+  style.textContent = `
+    @media (prefers-reduced-motion: no-preference) {
+      .mobile-bottom-nav a .mb-icon { transform-origin: center; }
+      .mobile-bottom-nav a:active .mb-icon { scale: .88; }
+      .mobile-bottom-nav a .mb-icon { transition: scale .17s ease-out; }
+      main :is(button.news-head,button.sermon-head,button.news-tab,.pagination button,.btn,.sg-btn,.story-link,.quick-menu a,.channel-actions a,.med-actions a):not(:disabled),
+      header button.burger {
+        transition: scale .18s cubic-bezier(.2,.8,.3,1), opacity .18s ease-out;
+      }
+      main :is(button.news-head,button.sermon-head):not(:disabled):active { scale: .99; opacity: .94; }
+      main :is(button.news-tab,.pagination button,.btn,.sg-btn,.story-link,.quick-menu a,.channel-actions a,.med-actions a):not(:disabled):active,
+      header button.burger:active { scale: .96; opacity: .88; }
+    }
+    .msc-motion-panel { overflow: hidden !important; box-sizing: border-box !important; }
+    .msc-motion-panel .news-detail-inner, .msc-motion-panel .sermon-detail-inner { animation: none !important; }
+    .news-detail.msc-motion-closing { display: block !important; }
+    .sermon-detail.msc-motion-closing { display: grid !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-bottom-nav a, .mobile-bottom-nav a .mb-icon { transition: none !important; }
+    }
+  `;
+  document.head.appendChild(style);
+  if (typeof Element.prototype.animate !== 'function') return;
+  const panels = new Map();
+  const before = new WeakMap();
+  const icons = new Map();
+  const ease = 'cubic-bezier(.22,.78,.25,1)';
+  const headSelector = '.news-head,.sermon-head';
+  const panelSelector = '.news-detail,.sermon-detail';
+
+  function snapshot(panel) {
+    const css = getComputedStyle(panel);
+    return { height: panel.getBoundingClientRect().height, top: parseFloat(css.paddingTop)||0,
+      bottom: parseFloat(css.paddingBottom)||0, visible: css.display !== 'none' };
+  }
+  function cleanup(panel) {
+    const state = panels.get(panel);
+    if (!state) return;
+    panels.delete(panel);
+    state.animation.cancel();
+    panel.classList.remove('msc-motion-panel','msc-motion-closing');
+    panel.inert = state.wasInert;
+  }
+  function spring(icon) {
+    icons.get(icon)?.cancel();
+    const animation = icon.animate([
+      {scale: '.86', offset: 0}, {scale: '1.18', offset: .45},
+      {scale: '.96', offset: .73}, {scale: '1', offset: 1}
+    ], {duration: 320, easing: 'cubic-bezier(.2,.75,.3,1)'});
+    icons.set(icon, animation);
+    animation.onfinish = () => { if (icons.get(icon) === animation) icons.delete(icon); };
+  }
+  document.addEventListener('click', event => {
+    if (reduce.matches || event.defaultPrevented) return;
+    const head = event.target.closest?.(headSelector);
+    const row = head?.closest('.news-row,.sermon-row');
+    const panel = row?.querySelector(panelSelector);
+    if (panel) before.set(event, {panel,row,open:row.classList.contains('open'),...snapshot(panel)});
+  }, true);
+  document.addEventListener('click', event => {
+    if (reduce.matches) return;
+    const icon = event.target.closest?.('.mobile-bottom-nav a')?.querySelector('.mb-icon');
+    if (icon && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) spring(icon);
+    const start = before.get(event);
+    if (!start || !start.panel.isConnected) return;
+    const {panel,row} = start;
+    const open = row.classList.contains('open');
+    if (open === start.open) return;
+    cleanup(panel);
+    const wasInert = panel.inert;
+    panel.classList.add('msc-motion-panel');
+    if (!open) {
+      panel.classList.add('msc-motion-closing');
+      panel.inert = true;
+    }
+    const end = open ? snapshot(panel) : {height:0,top:0,bottom:0};
+    const from = start.visible ? start : {height:0,top:0,bottom:0};
+    const frame = box => ({height:box.height+'px', paddingTop:box.top+'px', paddingBottom:box.bottom+'px'});
+    const animation = panel.animate([frame(from),frame(end)], {duration:open?300:250,easing:ease,fill:'both'});
+    panels.set(panel, {animation,wasInert});
+    animation.onfinish = () => { if (panels.get(panel)?.animation === animation) cleanup(panel); };
+  });
+  reduce.addEventListener?.('change', () => {
+    if (!reduce.matches) return;
+    for (const panel of panels.keys()) cleanup(panel);
+    for (const animation of icons.values()) animation.cancel();
+    icons.clear();
+  });
+})();
