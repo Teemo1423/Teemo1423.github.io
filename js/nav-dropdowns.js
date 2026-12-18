@@ -274,7 +274,8 @@ $('.top').onclick=()=>{scrollTo({top:0});$('.logo').focus({preventScroll:true})}
  if(home||document.querySelector('link[href*="somang-v2.css"]')){
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  document.body.classList.toggle('church-pwa-mode',standalone);
- if(standalone){injectStyles();injectBottomNav()}
+ injectBottomNav();
+ const bottomStyle=document.createElement('style');bottomStyle.textContent=`.mobile-bottom-nav{display:none!important}@media(max-width:900px){body.somang-home:not(.church-pwa-mode) .mobile-bottom-nav,body .mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:2000;gap:0;background:#fffefa;box-shadow:0 -4px 20px #173e3015;border-top:1px solid #dce6dd;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box}body{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}.mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:52px;color:#65776e;font-size:11px;font-weight:750;text-decoration:none;border-radius:12px}.mobile-bottom-nav a.active{background:#e8efe9;color:#195644}.mobile-bottom-nav .mb-icon{display:grid;place-items:center;width:24px;height:24px;font-size:22px}.mobile-bottom-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75}.mobile-bottom-nav a:after{display:none!important}body.opened .mobile-bottom-nav,body.somang-home.opened .mobile-bottom-nav{display:none!important}}`;document.head.append(bottomStyle);
  if(!home){mountV2();loadCommonImageAdjust();loadContentEnhancements();unifyPageHero()}
  else loadChannelPopup();
  loadCommonSeo();loadGa4();return;
