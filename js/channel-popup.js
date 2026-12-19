@@ -4,7 +4,7 @@
   if(!isHome)return;
   const force=new URLSearchParams(location.search).has('popup');
   // Show a single anniversary notice in place of the regular channel prompt.
-  const until=Date.parse('2026-12-20T11:00:00+09:00');
+  const until=Date.parse('2026-12-21T00:00:00+09:00');
   if(!force && Date.now()>=Date.parse('2026-12-19T00:00:00+09:00') && Date.now()<until && window.HTMLDialogElement){
     const key='msc-anniversary-25',day=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
     try{if(localStorage.getItem(key)===day()||sessionStorage.getItem(key)===day())return}catch{}
@@ -15,12 +15,19 @@
       #msc-25{margin:auto;border:0;padding:0;width:min(490px,92vw,calc(94vh - 104px));width:min(490px,92vw,calc(94dvh - 104px));max-width:94vw;min-width:min(230px,92vw);max-height:94vh;max-height:94dvh;border-radius:19px;background:#fffaf4;color:#173f33;box-shadow:0 22px 70px #07191050;overscroll-behavior:contain}
       #msc-25::backdrop{background:rgba(6,24,20,.62)}
       #msc-25 a,#msc-25 img{display:block;width:100%;height:auto}
-      #msc-25 strong{display:block;text-align:center;background:#194c3b;color:#fff;padding:12px;font-size:15px}
-      #msc-25 div{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
-      #msc-25 button{min-height:46px;padding:0 13px;font-size:13px;font-weight:650}
-      #msc-25 button:last-child{font-weight:800}
-      #msc-25 :focus-visible{outline:3px solid #bf9446;outline-offset:-4px}
-    </style><a href="/news.html?category=notice&amp;post=모현소망교회%20창립%2025주년%20기념주일"><img src="/assets/uploads/20261220-anniversary-25.webp" width="1254" height="1254" alt="모현소망교회 창립 25주년 기념주일, 2026년 12월 20일 주일 오전 11시, 2층 본당"><strong>기념주일 안내 보기 ›</strong></a><div><button type="button">오늘 하루 보지 않기</button><button type="button" autofocus>닫기</button></div>`;
+      #msc-25 strong{display:flex;align-items:center;gap:10px;background:linear-gradient(105deg,#103e32,#24604c);border-top:2px solid #dbb575;color:#fffaf0;padding:0 clamp(12px,4vw,22px);height:54px;font-size:clamp(14px,4vw,17px);letter-spacing:-.03em}
+      #msc-25 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+      #msc-25 strong svg:first-child{color:#f7d794;width:21px;height:21px}
+      #msc-25 strong svg:last-child{margin-left:auto;width:30px;height:30px;box-sizing:border-box;padding:5px;border-radius:50%;background:#f6d797;color:#143f32;transition:transform .2s}
+      #msc-25 a:hover strong svg:last-child{transform:translateX(2px)}
+      #msc-25 div{display:flex;justify-content:space-between;align-items:center;padding:0 8px;background:#fffbf4}
+      #msc-25 button{display:flex;align-items:center;gap:6px;height:46px;padding:0 9px;font-size:13px;font-weight:600;color:#515e56;border-radius:12px;white-space:nowrap}
+      #msc-25 button:last-child{font-weight:800;color:#163e31}
+      #msc-25 button:hover{background:#1749380a}
+      #msc-25 :focus-visible{outline:2px solid #b38842;outline-offset:-4px}
+      #msc-25:not(.using-keys) button:focus{outline:none}
+      @media(max-height:405px){#msc-25 strong{height:46px;gap:6px;font-size:14px;padding:0 12px}#msc-25 button{font-size:12px;padding:0 5px}}
+    </style><a href="/news.html?category=notice&amp;post=모현소망교회%20창립%2025주년%20기념주일"><img src="/assets/uploads/20261220-anniversary-25.webp" width="1254" height="1254" alt="모현소망교회 창립 25주년 기념주일, 2026년 12월 20일 주일 오전 11시, 2층 본당"><strong><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>기념주일 안내 보기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a><div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>오늘 하루 보지 않기</button><button type="button" autofocus>닫기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>`;
     const [today,close]=modal.querySelectorAll('button');
     const dismiss=()=>{try{sessionStorage.setItem(key,day())}catch{} modal.close()};
     today.onclick=()=>{try{localStorage.setItem(key,day())}catch{} dismiss()};
@@ -30,13 +37,14 @@
     modal.querySelector('a').onclick=dismiss;
     modal.querySelector('img').onerror=e=>e.target.replaceWith('창립 25주년 기념주일 · 12월 20일 오전 11시');
     document.body.append(modal);
+    modal.onkeydown=()=>modal.classList.add("using-keys");
     modal.showModal();
     const expire=()=>{if(Date.now()>=until)modal.close()};
     const timer=setTimeout(expire,Math.max(0,until-Date.now()));
     window.addEventListener('pageshow',expire);
     document.addEventListener('visibilitychange',expire);
-    modal.onclose=()=>{clearTimeout(timer);window.removeEventListener('pageshow',expire);document.removeEventListener('visibilitychange',expire);modal.remove()};
-    return;
+    await new Promise(resolve=>{modal.onclose=()=>{clearTimeout(timer);window.removeEventListener('pageshow',expire);document.removeEventListener('visibilitychange',expire);modal.remove();resolve()}});
+    if(Date.now()<until)return;
   }
   if(!force&&sessionStorage.getItem('churchChannelPopupClosed')==='1')return;
   const fallback={enabled:true,title:'모현소망교회',highlight:'소식 알아보기 !',channelTitle:'< 카카오톡 채널 & 유튜브 >',description:'교회 소식과 말씀 영상을 더 편하게 만나보세요.',slogan:'성령과 진리로 예배드리는 교회',verse:'요한복음 4:24',kakaoTitle:'카카오톡 채널',kakaoDescription:'교회 공지와 행사, 새로운 소식을 가장 빠르게 받아보세요.',kakaoUrl:'https://pf.kakao.com/_BYtgG',kakaoQr:'',youtubeTitle:'YouTube 채널',youtubeDescription:'주일예배 말씀과 교회 영상을 편리하게 확인하세요.',youtubeUrl:'https://youtube.com/channel/UCiGQ15zMavL6wrRaKZzydiQ?si=7lehv1JcI6BnWYHI',youtubeQr:'',signature:'함께 걸어가는 믿음의 길, 모현소망교회',closeLabel:'이번 접속에서 닫기'};
