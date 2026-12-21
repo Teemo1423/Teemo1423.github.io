@@ -21,7 +21,7 @@
         const phone=String(x.contact||'').trim();
         contact.textContent=phone||'교회로 문의';
         q('minContactRow').hidden=!phone;
-        if(['men-mission','women-mission'].includes(slug)&&/^010-?\d{4}-?\d{4}$/.test(phone)){
+        if(['kwonsa','men-mission','women-mission'].includes(slug)&&/^010-?\d{4}-?\d{4}$/.test(phone)){
           const link=document.createElement('a');
           link.href='tel:'+phone.replace(/-/g,'');
           link.textContent=phone;
