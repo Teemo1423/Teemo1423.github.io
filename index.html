@@ -106,6 +106,7 @@ header{z-index:1100}.hero .slide.picture-only .intro,.hero .slide.picture-only:a
 }
 </style><link rel="stylesheet" href="/css/somang-details.css?v=1218a"><style>
 .hero .stage{max-width:100%}
+@media(min-width:901px){.hero .stage{width:100%;aspect-ratio:auto;height:min(42vw,68svh)}.hero .slide:not(:first-child),.hero .slide.picture-only{background:#102f27}.hero .slide:not(:first-child) picture{display:block;width:100%;height:100%}.hero .slide:not(:first-child) img,.hero .slide.picture-only img{object-fit:contain}}
 .hero .slide{transition:opacity 1.2s ease;z-index:0}
 .hero .slide.active{z-index:1}
 .hero .controls{position:absolute;inset:0;max-width:none;height:auto;padding:0;margin:0;z-index:5;pointer-events:none;display:block}
@@ -156,7 +157,7 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('scroll',()=>{if(scrollY>80)$('header').classList.add('slim');if(scrollY<25)$('header').classList.remove('slim')},{passive:true});
 $('.top').onclick=()=>{scrollTo({top:0});$('.logo').focus({preventScroll:true})};
-const timer=$('.track i').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:6000,fill:'forwards'});
+const timer=$('.track i').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:9500,fill:'forwards'});
 function sync(){
  const hold=paused||document.hidden||opened||!!drag||!visible||viewer.open||stage.matches(':focus-within');
  hero.classList.toggle('held',hold);
