@@ -106,7 +106,7 @@ header{z-index:1100}.hero .slide.picture-only .intro,.hero .slide.picture-only:a
 }
 </style><link rel="stylesheet" href="/css/somang-details.css?v=1218a"><style>
 .hero .stage{max-width:100%}
-@media(min-width:901px){.hero .stage{width:100%;aspect-ratio:auto;height:min(42vw,68svh)}.hero .slide:not(:first-child),.hero .slide.picture-only{background:#102f27}.hero .slide:not(:first-child) picture{display:block;width:100%;height:100%}.hero .slide:not(:first-child) img,.hero .slide.picture-only img{object-fit:fill}}
+@media(min-width:901px){.hero .stage{width:100%;aspect-ratio:auto;height:auto;aspect-ratio:2.2/1}.hero .slide:not(:first-child),.hero .slide.picture-only{background:#102f27}.hero .slide:not(:first-child) picture{display:block;width:100%;height:100%}.hero .slide:not(:first-child) img,.hero .slide.picture-only img{object-fit:contain;position:relative;z-index:1}.hero .slide:not(:first-child)::before,.hero .slide.picture-only::before{content:'';position:absolute;inset:-24px;background-image:var(--wide-bg);background-size:cover;background-position:center;filter:blur(28px) brightness(.72);pointer-events:none}}
 .hero .slide{transition:opacity 1.2s ease;z-index:0}
 .hero .slide.active{z-index:1}
 .hero .controls{position:absolute;inset:0;max-width:none;height:auto;padding:0;margin:0;z-index:5;pointer-events:none;display:block}
@@ -224,13 +224,14 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 all('.photos button,.welcome,.quick').forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--delay',Math.max(0,i-2)*.09+'s');observer.observe(el)});
 const get=async name=>{const r=await fetch('/content/'+name+'.json',{cache:'no-cache'});if(!r.ok)throw Error(name);return r.json()};
 function card(id,item,summary){const c=$(id);c.querySelector('time').textContent=item.date;c.querySelector('h3').textContent=item.title;c.querySelector('p').textContent=summary}
-function media(slide,key,s){const src=s[key];if(!src)return;slide.querySelector('source').srcset=s[key+'Mobile']||src;slide.querySelector('img').src=src}
+function wideBackground(slide,src){slide.style.setProperty('--wide-bg','url('+JSON.stringify(src)+')')} slides.forEach(slide=>wideBackground(slide,slide.querySelector('img').getAttribute('src')));
+function media(slide,key,s){const src=s[key];if(!src)return;slide.querySelector('source').srcset=s[key+'Mobile']||src;slide.querySelector('img').src=src;wideBackground(slide,src)}
 $('#sermon img').onerror=function(){this.src=gallery[2][1];this.onerror=null};
 Promise.allSettled([
 get('site').then(s=>{
 const welcome=slides[0],base=["/assets/uploads/1794442053146-9785937B-EEF7-493F-A452-FDEE8FEB73D5.jpg","/assets/uploads/1794442058671-3102FEA1-A97D-4E9F-8284-7E008BCDBF09.jpg"];
 function customBanner(){const mobile=matchMedia('(max-width:660px)').matches,src=mobile?s.heroImageMobile:s.heroImage,custom=!!src&&src!==base[mobile?1:0];
-welcome.classList.toggle('picture-only',custom);welcome.querySelector('img').src=custom?src:gallery[5][1];welcome.querySelector('img').alt=custom?(s.heroTitle||'모현소망교회'):'모현소망교회 주일예배'}
+welcome.classList.toggle('picture-only',custom);welcome.querySelector('img').src=custom?src:gallery[5][1];wideBackground(welcome,custom?src:gallery[5][1]);welcome.querySelector('img').alt=custom?(s.heroTitle||'모현소망교회'):'모현소망교회 주일예배'}
 customBanner();matchMedia('(max-width:660px)').addEventListener('change',customBanner);
 if(s.slogan&&s.slogan!=="성령과 진리로 예배드리는 교회")$('h1').textContent=s.slogan;
 if(s.worship?.[0]?.time)$('.info strong').textContent=s.worship[0].name+'　'+s.worship[0].time.replace(/^주일\s*/,'');
