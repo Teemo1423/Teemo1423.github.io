@@ -224,4 +224,4 @@ const id=s.video?.match(/(?:youtu\.be\/|youtube\.com\/(?:live\/|watch\?v=|embed\
 get('news').then(list=>{const n=list.filter(x=>x.category==='notice').sort((a,b)=>b.date.localeCompare(a.date))[0];card('#news',n,n.subtitle||n.text);$('#news').href='/news.html?category=notice&post='+encodeURIComponent(n.title);slides[2].href=$('#news').href;slides[2].querySelector('img').alt=n.title;if(n.image)$('#news img').src=n.image})]);
 }</script><script>
 (()=>{const a=document.querySelector('.season-link'),end=Date.parse('2026-12-26T00:00:00+09:00');function syncSeason(){a.hidden=Date.now()>=end||Date.now()<Date.parse('2026-12-05T00:00:00+09:00');if(!a.hidden)setTimeout(syncSeason,Math.min(end-Date.now(),3600000))}syncSeason()})();</script>
-<script src="/js/nav-dropdowns.js?v=1224-shared-home"></script></body></html>
+<script src="/js/nav-dropdowns.js?v=1224-shared-viewport2"></script></body></html>
