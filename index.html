@@ -97,6 +97,12 @@ header{z-index:1100}.hero .slide.picture-only .intro,.hero .slide.picture-only:a
 .analytics-preferences{width:min(1180px,90%);margin:20px auto 0;color:#e4ebe7;font-size:14px}.analytics-preferences summary{cursor:pointer}.analytics-preferences button{padding:9px 13px;margin:6px 8px 0 0;border:1px solid #fff8;border-radius:10px}
 @media(max-width:900px){body.somang-home:not(.church-pwa-mode) .mobile-bottom-nav{display:none!important}}
 
+/* Lock the viewport, not the sticky header's parent, on mobile. */
+@media(max-width:900px){
+ html:has(body.somang-home.opened){overflow:hidden;overscroll-behavior:none}
+ body.somang-home.opened{overflow:visible}
+ body.somang-home.opened > .shade{touch-action:none}
+}
 /* Desktop full-menu scroll lock: preserve sticky header. */
 @media(min-width:901px){
  html:has(body.somang-home.opened){overflow:hidden;scrollbar-gutter:stable}
