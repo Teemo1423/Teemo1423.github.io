@@ -243,7 +243,7 @@ body[data-msc="men-mission"]{--title-photo:url('/assets/site/banners/men-mission
 body[data-msc="kwonsa"]{--title-photo:url('/assets/site/banners/kwonsa.webp');--title-position:right 54%;--mobile-position:center 54%;--title-size:65% auto}
 body[data-msc="women-mission"]{--title-photo:url('/assets/site/banners/women-mission.webp');--title-position:right 98%;--mobile-position:center 98%;--title-size:65% auto}
 body[data-msc="sunday-school"]{--title-photo:url('/assets/site/wide/sunday-school-scene.webp');--title-position:right center;--mobile-position:76% center;--title-size:cover;--photo-width:min(80%,780px);--blend:730px}
-body[data-msc="young-adults"]{--title-photo:url('/assets/site/wide/young-adults-scene.webp');--title-position:right center;--mobile-position:76% center;--title-size:cover;--photo-width:min(80%,780px);--blend:730px}
+body[data-msc="young-adults"]{--title-photo:url('/assets/site/wide/young-adults-stars.webp');--title-position:right center;--mobile-position:76% center;--title-size:cover;--photo-width:min(80%,780px);--blend:730px}
 body[data-msc]:is([data-msc="about"],[data-msc="sermons"],[data-msc="facilities"],[data-msc="worship"],[data-msc="transport"],[data-msc="visit"],[data-msc="sarangbang"],[data-msc="men-mission"],[data-msc="kwonsa"],[data-msc="women-mission"],[data-msc="sunday-school"],[data-msc="young-adults"]) main .unified-page-title{
  background-image:linear-gradient(90deg,#10392e 35%,rgba(12,51,41,.84) 54%,rgba(10,40,31,.35)),var(--title-photo)!important;
  background-size:cover,var(--title-size)!important;
