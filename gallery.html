@@ -14,6 +14,7 @@ button.event-row{width:100%;text-align:left;border-radius:0;box-shadow:none;curs
 .event-row .date{font-size:14px;color:#356749;font-weight:700}
 .event-row .details{flex:1;min-width:0}
 #viewer{width:min(82vw,560px);max-width:none;max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;background:transparent;color:#fff;border-radius:0;box-shadow:none;overscroll-behavior:contain}
+dialog#viewer,dialog#viewer:focus,dialog#viewer:focus-visible{outline:none!important;-webkit-tap-highlight-color:transparent}
 #viewer::backdrop{background:rgba(5,16,13,.64)}
 body:has(#viewer[open]){overflow:hidden}
 #stage{display:flex;justify-content:center;overflow:hidden;touch-action:none;background:transparent}
@@ -49,7 +50,16 @@ const res=await fetch('/content/gallery.json',{cache:'no-store'})
 if(!res.ok)throw Error()
 const data=(await res.json()).map(d=>({...d,src:d.image||'',date:String(d.date||''),title:d.title||'',text:d.text||''}))
 if(!data.length){$('grid').textContent='등록된 사진이 없습니다.';return}
-const order=data.map((_,i)=>i),cats=['전체','예배','교제','다음세대','행사','교회풍경'],cat=i=>({교회:'교회풍경',공동체:'교제'}[data[i].category]||data[i].category||'행사')
+// Sort before filtering and pagination. Keep the editor's order on ties.
+const dates=data.map(({date})=>{
+ const parts=date.trim().match(/^(\d{4})\s*[-./년]\s*(\d{1,2})(?:\s*[-./월]\s*(\d{1,2}))?/)
+ if(!parts)return 0
+ const year=Number(parts[1]),month=Number(parts[2]),day=Number(parts[3]||0)
+ if(month<1||month>12||day>new Date(year,month,0).getDate())return 0
+ return year*10000+month*100+day
+})
+const order=data.map((_,i)=>i).sort((a,b)=>dates[b]-dates[a]||a-b)
+const cats=['전체','예배','교제','다음세대','행사','교회풍경'],cat=i=>({교회:'교회풍경',공동체:'교제'}[data[i].category]||data[i].category||'행사')
 let page=1,filter='전체',seq=[],at=0,z=1,x=0,y=0
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=action;parent.append(b);return b}
 cats.filter(c=>c==='전체'||order.some(i=>cat(i)===c)).forEach(c=>btn($('filters'),c,()=>{filter=c;page=1;render()}))
