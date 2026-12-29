@@ -196,3 +196,26 @@ body[data-msc][data-ministry-slug],body[data-msc=sarangbang]{--mp:var(--tone)}
 [data-msc=visit] .channel-actions .msc-glyph{width:18px;height:18px}
 @media(min-width:531px){[data-msc=visit] .channel-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}[data-msc=visit] .channel-card .qr{grid-area:1/2/5/3;width:clamp(72px,8vw,106px);height:auto;box-sizing:border-box}[data-msc=visit] .channel-card p{margin:0;font-size:14px}[data-msc=visit] .channel-card .channel-actions{margin-top:12px}}
 @media(max-width:380px){[data-msc=serving] .staff-card:first-child{padding:18px;column-gap:17px}[data-msc=serving] .staff-card a{font-size:12px}[data-msc] .unified-page-title .kicker:before,[data-msc] .unified-page-title .kicker:after{margin:0 5px;width:9px}}
+
+/* Shared interior page banners */
+body[data-msc] main > section.unified-page-hero > .container{max-width:none!important;width:100%!important;padding:0!important;display:block!important}
+body[data-msc] .unified-page-hero .about-tabs{max-width:1132px;margin-inline:auto;padding-inline:16px}
+body[data-msc] main :is(.unified-page-title,.menu-hero),body[data-msc=privacy] main>h1,body[data-msc=app-download] main .hero{
+ background:linear-gradient(95deg,rgba(7,40,32,.94),rgba(12,51,41,.69) 52%,rgba(10,40,31,.28)),url('/assets/site/news-bible.webp') center 52%/cover no-repeat #173f34!important;color:white!important}
+body[data-msc] main :is(.unified-page-title,.menu-hero),body[data-msc=privacy] main>h1{
+ box-sizing:border-box;max-width:none!important;width:100%;padding:clamp(38px,5.6vw,80px) max(24px,calc(50% - 566px))!important;text-align:left!important}
+body[data-msc=privacy] main>h1{border-radius:20px}
+body[data-msc] main :is(.unified-page-title,.menu-hero) :where(.kicker,h1,p){text-align:left!important;margin:0!important;word-break:keep-all;text-shadow:0 1px 4px #102b22}
+body[data-msc] main :is(.unified-page-title,.menu-hero) .kicker,body[data-msc=app-download] main .hero .eyebrow{color:#b9e5d3!important;letter-spacing:.19em!important;font-size:12px!important}
+body[data-msc] main :is(.unified-page-title,.menu-hero) h1{color:white!important;margin:10px 0 12px!important;font-size:clamp(34px,4vw,50px)!important;line-height:1.25!important}
+body[data-msc] main :is(.unified-page-title,.menu-hero) p{color:#f4f6f2!important;text-wrap:balance;font-size:clamp(14px,1.6vw,17px)!important;line-height:1.65!important}
+body[data-msc] main :is(.unified-page-title,.menu-hero) .kicker::before,body[data-msc] main :is(.unified-page-title,.menu-hero) .kicker::after,body[data-msc] main .unified-page-hero::before,body[data-msc] main .unified-page-hero::after{display:none!important}
+@media(max-width:700px){
+ body[data-msc] main :is(.unified-page-title,.menu-hero){background-position:63% center!important}
+ body[data-msc] main :is(.unified-page-title,.menu-hero) p{max-width:270px!important;font-size:14px!important}
+ body[data-msc=app-download] main .hero{background-position:32% center!important}
+}
+
+body[data-msc=facilities] main > section.unified-page-hero{padding:0!important;margin:0!important}
+body[data-msc=facilities] main > .fac,body[data-msc=facilities] main > .fac > .container{padding-top:0!important}
+body[data-msc] main .unified-page-hero .icon-about-tabs{width:calc(100% - 32px)!important;margin-inline:auto!important}
