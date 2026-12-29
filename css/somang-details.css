@@ -221,19 +221,19 @@ body[data-msc=facilities] main > .fac,body[data-msc=facilities] main > .fac > .c
 body[data-msc] main .unified-page-hero .icon-about-tabs{width:calc(100% - 32px)!important;margin-inline:auto!important}
 
 body[data-msc="sermons"]{--title-photo:url('/assets/site/banners/sermons.webp');--title-position:right 47%;--mobile-position:center 47%;--title-size:65% auto}
-body[data-msc="weekly-meditation"]{--title-photo:url('/assets/site/banners/weekly-meditation.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="sarangbang-sharing"]{--title-photo:url('/assets/site/banners/sarangbang-sharing.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="newcomers"]{--title-photo:url('/assets/site/banners/newcomers.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="mission-support"]{--title-photo:url('/assets/site/banners/mission-support.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="gallery"]{--title-photo:url('/assets/site/banners/gallery.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="app-download"]{--title-photo:url('/assets/site/banners/app-download.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="privacy"]{--title-photo:url('/assets/site/banners/privacy.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="menu"]{--title-photo:url('/assets/site/banners/menu.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="weekly-meditation"]{--title-photo:url('/assets/site/wide/weekly-meditation.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="sarangbang-sharing"]{--title-photo:url('/assets/site/wide/sarangbang-sharing.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="newcomers"]{--title-photo:url('/assets/site/wide/newcomers.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="mission-support"]{--title-photo:url('/assets/site/wide/mission-support.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="gallery"]{--title-photo:url('/assets/site/wide/gallery.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="app-download"]{--title-photo:url('/assets/site/wide/app-download.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="privacy"]{--title-photo:url('/assets/site/wide/privacy.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="menu"]{--title-photo:url('/assets/site/wide/menu.webp');--title-position:right center;--mobile-position:88% center}
 body[data-msc="choir"]{--title-photo:url('/assets/site/banners/choir.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="sunday-school-news"]{--title-photo:url('/assets/site/banners/sunday-school-news.webp');--title-position:right center;--mobile-position:88% center}
-body[data-msc="serving"]{--title-photo:url('/assets/site/banners/serving.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="sunday-school-news"]{--title-photo:url('/assets/site/wide/sunday-school-news.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="serving"]{--title-photo:url('/assets/site/wide/serving.webp');--title-position:right center;--mobile-position:88% center}
 body[data-msc="about"]{--title-photo:url('/assets/site/banners/about.webp');--title-position:right 39%;--mobile-position:center 39%;--title-size:65% auto}
-body[data-msc="staff"]{--title-photo:url('/assets/site/banners/staff.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="staff"]{--title-photo:url('/assets/site/wide/staff.webp');--title-position:right center;--mobile-position:88% center}
 body[data-msc="facilities"]{--title-photo:url('/assets/site/banners/facilities.webp');--title-position:right 99%;--mobile-position:center 99%;--title-size:65% auto}
 body[data-msc="worship"]{--title-photo:url('/assets/site/banners/worship.webp');--title-position:right 45%;--mobile-position:center 45%;--title-size:65% auto}
 body[data-msc="transport"]{--title-photo:url('/assets/site/banners/transport.webp');--title-position:right 65%;--mobile-position:center 65%;--title-size:65% auto}
