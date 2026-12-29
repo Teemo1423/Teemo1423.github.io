@@ -63,6 +63,13 @@ const cats=['전체','예배','교제','다음세대','행사','교회풍경'],c
 let page=1,filter='전체',seq=[],at=0,z=1,x=0,y=0
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=action;parent.append(b);return b}
 cats.filter(c=>c==='전체'||order.some(i=>cat(i)===c)).forEach(c=>btn($('filters'),c,()=>{filter=c;page=1;render()}))
+function preview(text){
+ const chars=Array.from(text.trim().replace(/\s+/g,' '))
+ if(chars.length<=36)return chars.join('')
+ const start=chars.slice(0,32).join('')
+ const cut=start.lastIndexOf(' ')
+ return (cut>=20?start.slice(0,cut):start.trimEnd())+'…'
+}
 function render(){
  const ids=order.filter(i=>filter==='전체'||cat(i)===filter),pages=Math.ceil(ids.length/5),g=$('grid'),nav=$('pages')
  for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===filter)
@@ -71,7 +78,7 @@ function render(){
  ids.slice((page-1)*5,page*5).forEach(i=>{
  let d=data[i],b=btn(g,'',()=>{seq=ids;at=ids.indexOf(i);$('viewer').showModal();show()})
  b.className='event-row';b.innerHTML='<span class="event-frame"><img alt=""></span><span class="details"><span class="date"></span><b></b><span class="summary"></span></span>'
- b.querySelector('img').src=d.src;b.querySelector('img').loading='lazy';b.querySelector('.summary').textContent=d.text;b.querySelector('b').textContent=d.title;b.querySelector('.date').textContent=d.date+' · '+cat(i)
+ b.querySelector('img').src=d.src;b.querySelector('img').loading='lazy';b.querySelector('.summary').textContent=preview(d.text);b.querySelector('b').textContent=d.title;b.querySelector('.date').textContent=d.date+' · '+cat(i)
  })
  if(pages>1)for(let j=0;j<=pages+1;j++){
  let dest=j===0?page-1:j>pages?page+1:j,b=btn(nav,j===0?'‹':j>pages?'›':String(j),()=>{page=dest;render();$('filters').scrollIntoView({block:'start'})})
