@@ -1,1 +1,77 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사진첩 | 모현소망교회</title><meta name="description" content="모현소망교회 사진첩 | 교회 행사와 공동체 활동 사진을 확인하세요."><link rel="canonical" href="https://mohyeonsomang.org/gallery.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="사진첩 | 모현소망교회"><meta property="og:description" content="모현소망교회 사진첩 | 교회 행사와 공동체 활동 사진을 확인하세요."><meta property="og:url" content="https://mohyeonsomang.org/gallery.html"><link rel="stylesheet" href="/css/church.css?v=gallery3"><style>.gallery-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.gallery-filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;color:var(--ink);cursor:pointer}.gallery-filter button.active{background:var(--green);color:#fff;border-color:var(--green)}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.photo-card{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#fff;cursor:default!important}.photo-card.smart-link-card{transform:none!important;box-shadow:none!important;border-color:var(--line)!important}.photo-card .smart-link-arrow{display:none!important}.photo-media{aspect-ratio:4/3;background:#edf3ef;overflow:hidden}.photo-media img{width:100%;height:100%;object-fit:cover;display:block}.photo-copy{padding:18px 20px 22px}.photo-meta{display:flex;gap:8px;align-items:center;color:var(--green);font-size:12px;font-weight:800}.photo-copy h3{font-size:21px;margin:6px 0}.photo-copy p{margin:0;color:var(--muted);font-size:14px}.gallery-empty{display:none;padding:40px;text-align:center;color:var(--muted)}@media(max-width:900px){.photo-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.photo-grid{grid-template-columns:1fr}}</style><link rel="stylesheet" href="/css/somang-v2.css?v=1218"><link rel="stylesheet" href="/css/somang-details.css?v=wide29"></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">GALLERY</div><h1>교회 사진첩</h1><p>예배와 공동체, 다음세대와 교회의 소중한 순간을 사진으로 나눕니다.</p></div></section><section><div class="container"><div class="gallery-filter"><button class="active" data-gallery-filter="전체">전체</button><button data-gallery-filter="교회">교회</button><button data-gallery-filter="예배">예배</button><button data-gallery-filter="공동체">공동체</button><button data-gallery-filter="다음세대">다음세대</button></div><div class="photo-grid" data-gallery-list><article class="photo-card"><div class="photo-copy"><div class="photo-meta">불러오는 중…</div><h3>사진을 준비하고 있습니다.</h3></div></article></div><div class="gallery-empty" data-gallery-empty>이 카테고리에는 아직 사진이 없습니다.</div></div></section></main><footer class="site-footer"><div class="container"><div class="brand"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></div><div class="copyright">© 2026 모현소망교회. All rights reserved.</div></div></footer><script>(()=>{const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));const box=document.querySelector('[data-gallery-list]'),empty=document.querySelector('[data-gallery-empty]'),buttons=[...document.querySelectorAll('[data-gallery-filter]')];let items=[];const render=(cat='전체')=>{const filtered=cat==='전체'?items:items.filter(x=>x.category===cat);box.innerHTML=filtered.map(x=>`<article class="photo-card"><div class="photo-media"><img src="${esc(x.image)}?v=facility3" alt="${esc(x.title)}" loading="lazy"></div><div class="photo-copy"><div class="photo-meta">${esc(x.category)} · ${esc(x.date)}</div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div></article>`).join('');empty.style.display=filtered.length?'none':'block'};buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.galleryFilter)}));fetch('/content/gallery.json?v=facility3-'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('gallery');return r.json()}).then(data=>{items=Array.isArray(data)?data:[];render('전체')}).catch(()=>{box.innerHTML='<article class="photo-card"><div class="photo-copy"><h3>사진을 불러오지 못했습니다.</h3><p>잠시 후 다시 시도해주세요.</p></div></article>'})})();</script><script src="/js/nav-dropdowns.js?v=1218-details"></script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사진첩 | 모현소망교회</title><meta name="description" content="모현소망교회 사진첩 | 교회 행사와 공동체 활동 사진을 확인하세요."><link rel="canonical" href="https://mohyeonsomang.org/gallery.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="사진첩 | 모현소망교회"><meta property="og:description" content="모현소망교회 사진첩 | 교회 행사와 공동체 활동 사진을 확인하세요."><meta property="og:url" content="https://mohyeonsomang.org/gallery.html"><link rel="stylesheet" href="/css/church.css?v=gallery3"><link rel="stylesheet" href="/css/somang-v2.css?v=1218"><link rel="stylesheet" href="/css/somang-details.css?v=wide29"><style>
+.album-list{max-width:1030px;margin:auto}
+#filters button,#pages button,.event-row,#viewer button{border:0;cursor:pointer;background:none;color:inherit;font:inherit;padding:0;letter-spacing:inherit}
+.bar,#filters,#pages{display:flex;align-items:center;gap:6px}
+.bar{justify-content:space-between;margin-bottom:22px}
+#filters{overflow:auto;scrollbar-width:none;scroll-margin-top:110px}
+#filters button{white-space:nowrap;padding:8px 14px;color:#456455;border-radius:30px;font-weight:700;font-size:14px}
+#filters [aria-pressed=true],#pages [aria-current]{background:#174b3b;color:white}
+button.event-row{width:100%;text-align:left;border-radius:0;box-shadow:none;cursor:pointer}
+.event-frame{display:block;overflow:hidden}.event-frame img{width:100%;display:block;transition:transform .3s}
+.event-row:hover img{transform:scale(1.035)}
+.event-row b,.event-row small,.event-row .summary{display:block;overflow-wrap:anywhere}
+.event-row .summary{color:#42564c;font-size:15px;line-height:1.6;white-space:pre-line;word-break:keep-all}
+.event-row .date{font-size:14px;color:#356749;font-weight:700}
+.event-row .details{flex:1;min-width:0}
+#viewer .tools{display:flex;align-items:center}#viewer .tools a{color:white;text-decoration:none}
+@media(max-width:700px){#filters button{font-size:13px;padding:8px 12px}.event-row .summary{font-size:13px}.album-list .bar{flex-wrap:wrap}}
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:none;background:#091511;color:white;padding:0;overflow:hidden}dialog[open]{display:flex;flex-direction:column}body:has(dialog[open]){overflow:hidden}.tools{padding:14px 20px;gap:16px;font-size:14px}.tools button,.tools a{padding:9px}.tools strong{margin-right:auto}.tools button{font-size:24px}#stage{flex:1;min-height:0;position:relative;touch-action:none;overflow:hidden;display:grid;place-items:center}#big{position:absolute;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}#stage button{position:absolute;top:48%;width:42px;height:42px;border-radius:50%;background:#0d2119a6;font:30px/1 Arial}#prev{left:12px}#next{right:12px}.caption{text-align:center;padding:18px 22px max(24px,env(safe-area-inset-bottom));word-break:keep-all}.caption b{font-size:20px}.caption p{color:#d2ded6;font-size:14px;margin:4px auto}.caption span{font-size:12px;color:#a2b8ad}#grid{display:block;border-top:2px solid #22513e}
+.bar{flex-wrap:nowrap}
+#total{color:#567469;white-space:nowrap;font-size:14px}
+.event-row{display:flex;align-items:center;gap:26px;padding:19px 4px;border-bottom:1px solid #dbe5de;margin:0}
+.event-frame{width:clamp(100px,24vw,176px);flex:none;border-radius:12px}
+.event-frame img{aspect-ratio:1.55;object-fit:cover}
+.event-row b{margin:5px 0;font-size:21px;word-break:keep-all}
+.event-row small{color:#387357;font-size:13px;letter-spacing:0}
+.event-row .date{margin:0}
+.event-row:after{content:'›';margin-left:auto;color:#38674f;background:#eaf1eb;border-radius:50%;width:36px;height:36px;flex:none;display:grid;place-items:center;font:24px/1 Arial}
+#pages{justify-content:center;gap:10px;padding:25px 0 44px}
+#pages button{width:40px;height:40px;padding:0;border-radius:12px}
+#pages [aria-current]{color:white;background:#1e503f}
+#pages :disabled{opacity:.32;cursor:default}
+@media(max-width:700px){.bar{flex-wrap:wrap;gap:10px;margin:16px 0 10px}.event-row{gap:14px;padding:14px 0}.event-row b{font-size:16px;line-height:1.35}.event-row small,.event-row .date{font-size:12px}.event-frame{width:30%}.event-frame img{aspect-ratio:1.22}.event-row:after{width:26px;height:26px;font-size:19px}#total{font-size:12px;padding-left:3px}}
+
+#viewer button{color:white}#viewer .tools button{padding:9px;font-size:24px}#pages button{font-weight:700}#viewer .caption{max-height:30dvh;overflow:auto}#viewer .caption p{white-space:pre-line} .album-list .bar{flex-wrap:wrap}.album-list .event-row{border-bottom:1px solid #dbe5de}.album-list .event-frame{align-self:center} .album-list .event-row .date{display:inline-block;margin-bottom:3px}</style></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">PHOTO GALLERY</div><h1>함께한 순간들</h1><p>예배와 웃음, 사랑으로 채워가는 우리의 이야기</p></div></section><section><div class="container album-list"><div class=bar><nav id=filters aria-label="사진 분류"></nav><span id=total aria-live=polite></span></div><div id=grid></div><nav id=pages aria-label="사진첩 페이지"></nav></div></section></main>
+<dialog id=viewer aria-label="사진 크게 보기"><div class=tools><button id=exit aria-label="닫기">×</button><strong id=count></strong><button id=zoom aria-label="확대 또는 축소">＋</button><a id=save>사진 저장 ↓</a></div><div id=stage><img id=big draggable=false><button id=prev aria-label="이전 사진">‹</button><button id=next aria-label="다음 사진">›</button></div><div class=caption><b id=titleText></b><p id=desc></p><span id=meta></span></div></dialog>
+<footer class="site-footer"><div class="container"><div class="brand"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></div><div class="copyright">© 2026 모현소망교회. All rights reserved.</div></div></footer><script>(async()=>{
+const $=id=>document.getElementById(id)
+try{
+$('grid').textContent='사진을 불러오고 있습니다.'
+const res=await fetch('/content/gallery.json',{cache:'no-store'})
+if(!res.ok)throw Error()
+const data=(await res.json()).map(d=>({...d,src:d.image||'',date:String(d.date||''),title:d.title||'',text:d.text||''}))
+if(!data.length){$('grid').textContent='등록된 사진이 없습니다.';return}
+const order=data.map((_,i)=>i),cats=['전체','예배','교제','다음세대','행사','교회풍경'],cat=i=>({교회:'교회풍경',공동체:'교제'}[data[i].category]||data[i].category||'행사')
+let page=1,filter='전체',seq=[],at=0,z=1,x=0,y=0
+function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=action;parent.append(b);return b}
+cats.filter(c=>c==='전체'||order.some(i=>cat(i)===c)).forEach(c=>btn($('filters'),c,()=>{filter=c;page=1;render()}))
+function render(){
+ const ids=order.filter(i=>filter==='전체'||cat(i)===filter),pages=Math.ceil(ids.length/5),g=$('grid'),nav=$('pages')
+ for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===filter)
+ $('total').textContent='사진 '+ids.length+'건 · '+page+' / '+pages+' 페이지'
+ g.replaceChildren();nav.replaceChildren()
+ ids.slice((page-1)*5,page*5).forEach(i=>{
+ let d=data[i],b=btn(g,'',()=>{seq=ids;at=ids.indexOf(i);$('viewer').showModal();show()})
+ b.className='event-row';b.innerHTML='<span class="event-frame"><img alt=""></span><span class="details"><span class="date"></span><b></b><span class="summary"></span></span>'
+ b.querySelector('img').src=d.src;b.querySelector('img').loading='lazy';b.querySelector('.summary').textContent=d.text;b.querySelector('b').textContent=d.title;b.querySelector('.date').textContent=d.date+' · '+cat(i)
+ })
+ if(pages>1)for(let j=0;j<=pages+1;j++){
+ let dest=j===0?page-1:j>pages?page+1:j,b=btn(nav,j===0?'‹':j>pages?'›':String(j),()=>{page=dest;render();$('filters').scrollIntoView({block:'start'})})
+ b.disabled=dest<1||dest>pages;b.setAttribute('aria-label',j===0?'이전 페이지':j>pages?'다음 페이지':j+'페이지')
+ if(j===page)b.setAttribute('aria-current','page')
+ }
+}
+render()
+function paint(){let s=$('stage');x=Math.max(-s.clientWidth*(z-1)/2,Math.min(x,s.clientWidth*(z-1)/2));y=Math.max(-s.clientHeight*(z-1)/2,Math.min(y,s.clientHeight*(z-1)/2));$('big').style.transform='translate('+x+'px,'+y+'px) scale('+z+')';$('zoom').textContent=z>1?'−':'＋'}
+function show(){let i=seq[at],d=data[i];z=1;x=y=0;paint();$('big').src=$('save').href=d.src;$('save').download=(d.title||d.date)+'.'+(d.src.split('?')[0].split('.').pop()||'jpg');$('big').alt=$('titleText').textContent=d.title||cat(i);$('desc').textContent=d.text;$('meta').textContent=cat(i)+' · '+d.date;$('count').textContent=(at+1)+' / '+seq.length;$('prev').hidden=$('next').hidden=seq.length===1;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('big').animate([{opacity:.3,scale:.96},{opacity:1,scale:1}],220)}
+function step(n){at=(at+n+seq.length)%seq.length;show()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('exit').onclick=()=>$('viewer').close();$('zoom').onclick=$('big').ondblclick=()=>{z=z>1?1:2;paint()}
+$('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
+let points=new Map(),start,dist,base,two;const stage=$('stage'),gap=()=>{let [a,b]=points.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+stage.onpointerdown=e=>{if(e.target.closest('button'))return;stage.setPointerCapture(e.pointerId);points.set(e.pointerId,e);if(points.size===1){start=e;two=false}else{two=true;dist=gap()||1;base=z}}
+stage.onpointermove=e=>{let p=points.get(e.pointerId);if(!p)return;points.set(e.pointerId,e);if(points.size===2)z=Math.min(5,Math.max(1,base*gap()/dist));else if(z>1){x+=e.clientX-p.clientX;y+=e.clientY-p.clientY}paint()}
+stage.onpointerup=e=>{if(!points.delete(e.pointerId)||two||z>1)return;let dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;if(dy>85&&dy>Math.abs(dx))$('viewer').close();else if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)}
+stage.onpointercancel=()=>points.clear()
+
+}catch(e){$('grid').textContent='사진을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'}
+})()</script><script src="/js/nav-dropdowns.js?v=1218-details"></script></body></html>
