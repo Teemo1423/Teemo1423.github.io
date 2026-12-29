@@ -201,7 +201,7 @@ body[data-msc][data-ministry-slug],body[data-msc=sarangbang]{--mp:var(--tone)}
 body[data-msc] main > section.unified-page-hero > .container{max-width:none!important;width:100%!important;padding:0!important;display:block!important}
 body[data-msc] .unified-page-hero .about-tabs{max-width:1132px;margin-inline:auto;padding-inline:16px}
 body[data-msc] main :is(.unified-page-title,.menu-hero),body[data-msc=privacy] main>h1,body[data-msc=app-download] main .hero{
- background:linear-gradient(95deg,rgba(7,40,32,.94),rgba(12,51,41,.69) 52%,rgba(10,40,31,.28)),url('/assets/site/news-bible.webp') center 52%/cover no-repeat #173f34!important;color:white!important}
+ background:linear-gradient(95deg,rgba(7,40,32,.94),rgba(12,51,41,.69) 52%,rgba(10,40,31,.28)),var(--title-photo,url('/assets/site/news-bible.webp')) var(--title-position,center 52%)/var(--title-size,cover) no-repeat #173f34!important;color:white!important}
 body[data-msc] main :is(.unified-page-title,.menu-hero),body[data-msc=privacy] main>h1{
  box-sizing:border-box;max-width:none!important;width:100%;padding:clamp(38px,5.6vw,80px) max(24px,calc(50% - 566px))!important;text-align:left!important}
 body[data-msc=privacy] main>h1{border-radius:20px}
@@ -211,11 +211,43 @@ body[data-msc] main :is(.unified-page-title,.menu-hero) h1{color:white!important
 body[data-msc] main :is(.unified-page-title,.menu-hero) p{color:#f4f6f2!important;text-wrap:balance;font-size:clamp(14px,1.6vw,17px)!important;line-height:1.65!important}
 body[data-msc] main :is(.unified-page-title,.menu-hero) .kicker::before,body[data-msc] main :is(.unified-page-title,.menu-hero) .kicker::after,body[data-msc] main .unified-page-hero::before,body[data-msc] main .unified-page-hero::after{display:none!important}
 @media(max-width:700px){
- body[data-msc] main :is(.unified-page-title,.menu-hero){background-position:63% center!important}
+ body[data-msc] main :is(.unified-page-title,.menu-hero){background-position:var(--mobile-position,63% center)!important}
  body[data-msc] main :is(.unified-page-title,.menu-hero) p{max-width:270px!important;font-size:14px!important}
- body[data-msc=app-download] main .hero{background-position:32% center!important}
+ body[data-msc=app-download] main .hero{background-position:72% center!important}
 }
 
 body[data-msc=facilities] main > section.unified-page-hero{padding:0!important;margin:0!important}
 body[data-msc=facilities] main > .fac,body[data-msc=facilities] main > .fac > .container{padding-top:0!important}
 body[data-msc] main .unified-page-hero .icon-about-tabs{width:calc(100% - 32px)!important;margin-inline:auto!important}
+
+body[data-msc="sermons"]{--title-photo:url('/assets/site/banners/sermons.webp');--title-position:right 47%;--mobile-position:center 47%;--title-size:65% auto}
+body[data-msc="weekly-meditation"]{--title-photo:url('/assets/site/banners/weekly-meditation.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="sarangbang-sharing"]{--title-photo:url('/assets/site/banners/sarangbang-sharing.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="newcomers"]{--title-photo:url('/assets/site/banners/newcomers.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="mission-support"]{--title-photo:url('/assets/site/banners/mission-support.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="gallery"]{--title-photo:url('/assets/site/banners/gallery.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="app-download"]{--title-photo:url('/assets/site/banners/app-download.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="privacy"]{--title-photo:url('/assets/site/banners/privacy.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="menu"]{--title-photo:url('/assets/site/banners/menu.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="choir"]{--title-photo:url('/assets/site/banners/choir.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="sunday-school-news"]{--title-photo:url('/assets/site/banners/sunday-school-news.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="serving"]{--title-photo:url('/assets/site/banners/serving.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="about"]{--title-photo:url('/assets/site/banners/about.webp');--title-position:right 39%;--mobile-position:center 39%;--title-size:65% auto}
+body[data-msc="staff"]{--title-photo:url('/assets/site/banners/staff.webp');--title-position:right center;--mobile-position:88% center}
+body[data-msc="facilities"]{--title-photo:url('/assets/site/banners/facilities.webp');--title-position:right 99%;--mobile-position:center 99%;--title-size:65% auto}
+body[data-msc="worship"]{--title-photo:url('/assets/site/banners/worship.webp');--title-position:right 45%;--mobile-position:center 45%;--title-size:65% auto}
+body[data-msc="transport"]{--title-photo:url('/assets/site/banners/transport.webp');--title-position:right 65%;--mobile-position:center 65%;--title-size:65% auto}
+body[data-msc="visit"]{--title-photo:url('/assets/site/banners/visit.webp');--title-position:right 46%;--mobile-position:center 46%;--title-size:65% auto}
+body[data-msc="sarangbang"]{--title-photo:url('/assets/site/banners/sarangbang.webp');--title-position:right 54%;--mobile-position:center 54%;--title-size:65% auto}
+body[data-msc="men-mission"]{--title-photo:url('/assets/site/banners/men-mission.webp');--title-position:right 98%;--mobile-position:center 98%;--title-size:65% auto}
+body[data-msc="kwonsa"]{--title-photo:url('/assets/site/banners/kwonsa.webp');--title-position:right 54%;--mobile-position:center 54%;--title-size:65% auto}
+body[data-msc="women-mission"]{--title-photo:url('/assets/site/banners/women-mission.webp');--title-position:right 98%;--mobile-position:center 98%;--title-size:65% auto}
+body[data-msc="sunday-school"]{--title-photo:url('/assets/site/banners/sunday-school.webp');--title-position:right 27%;--mobile-position:center 27%;--title-size:65% auto}
+body[data-msc="young-adults"]{--title-photo:url('/assets/site/banners/young-adults.webp');--title-position:right 47%;--mobile-position:center 47%;--title-size:65% auto}
+body[data-msc]:is([data-msc="about"],[data-msc="sermons"],[data-msc="facilities"],[data-msc="worship"],[data-msc="transport"],[data-msc="visit"],[data-msc="sarangbang"],[data-msc="men-mission"],[data-msc="kwonsa"],[data-msc="women-mission"],[data-msc="sunday-school"],[data-msc="young-adults"]) main .unified-page-title{
+ background-image:linear-gradient(90deg,#10392e 35%,rgba(12,51,41,.84) 54%,rgba(10,40,31,.35)),var(--title-photo)!important;
+ background-size:cover,var(--title-size)!important;
+}
+@media(max-width:900px){
+ body[data-msc] main .unified-page-title{--title-size:cover}
+}
