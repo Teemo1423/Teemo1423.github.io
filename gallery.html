@@ -13,9 +13,21 @@ button.event-row{width:100%;text-align:left;border-radius:0;box-shadow:none;curs
 .event-row .summary{color:#42564c;font-size:15px;line-height:1.6;white-space:pre-line;word-break:keep-all}
 .event-row .date{font-size:14px;color:#356749;font-weight:700}
 .event-row .details{flex:1;min-width:0}
-#viewer .tools{display:flex;align-items:center}#viewer .tools a{color:white;text-decoration:none}
-@media(max-width:700px){#filters button{font-size:13px;padding:8px 12px}.event-row .summary{font-size:13px}.album-list .bar{flex-wrap:wrap}}
-dialog{width:100%;height:100%;max-width:none;max-height:none;border:none;background:#091511;color:white;padding:0;overflow:hidden}dialog[open]{display:flex;flex-direction:column}body:has(dialog[open]){overflow:hidden}.tools{padding:14px 20px;gap:16px;font-size:14px}.tools button,.tools a{padding:9px}.tools strong{margin-right:auto}.tools button{font-size:24px}#stage{flex:1;min-height:0;position:relative;touch-action:none;overflow:hidden;display:grid;place-items:center}#big{position:absolute;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}#stage button{position:absolute;top:48%;width:42px;height:42px;border-radius:50%;background:#0d2119a6;font:30px/1 Arial}#prev{left:12px}#next{right:12px}.caption{text-align:center;padding:18px 22px max(24px,env(safe-area-inset-bottom));word-break:keep-all}.caption b{font-size:20px}.caption p{color:#d2ded6;font-size:14px;margin:4px auto}.caption span{font-size:12px;color:#a2b8ad}#grid{display:block;border-top:2px solid #22513e}
+#viewer{width:min(82vw,560px);max-width:none;max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;background:#fff;color:#173c32;border-radius:18px;box-shadow:0 16px 54px #001b1640;overscroll-behavior:contain}
+#viewer::backdrop{background:rgba(8,26,21,.48)}
+body:has(#viewer[open]){overflow:hidden}
+#viewer .tools{display:flex;align-items:center;padding:3px 6px;gap:2px;color:#214c3c}
+#viewer .tools strong{font-size:14px;flex:1;text-align:center}
+#viewer .tools button{color:inherit;width:42px;height:42px;font:24px/1 Arial;border-radius:50%}
+#viewer .tools button:hover{background:#edf4ef}
+#stage{display:flex;justify-content:center;overflow:hidden;touch-action:none;background:#f0f3ef}
+#big{display:block;max-width:100%;max-height:54vh;max-height:54dvh;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
+#viewer .caption{padding:16px 20px;word-break:keep-all;overflow-wrap:anywhere}
+#viewer .caption b{font-size:18px}
+#viewer .caption p{margin:4px 0;color:#42564c;font-size:14px}
+#viewer .caption span{font-size:12px;color:#567469}
+@media(prefers-reduced-motion:no-preference){#viewer[open]{animation:galleryOpen .2s ease-out}@keyframes galleryOpen{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}}
+#grid{display:block;border-top:2px solid #22513e}
 .bar{flex-wrap:nowrap}
 #total{color:#567469;white-space:nowrap;font-size:14px}
 .event-row{display:flex;align-items:center;gap:26px;padding:19px 4px;border-bottom:1px solid #dbe5de;margin:0}
@@ -31,8 +43,8 @@ dialog{width:100%;height:100%;max-width:none;max-height:none;border:none;backgro
 #pages :disabled{opacity:.32;cursor:default}
 @media(max-width:700px){.bar{flex-wrap:wrap;gap:10px;margin:16px 0 10px}.event-row{gap:14px;padding:14px 0}.event-row b{font-size:16px;line-height:1.35}.event-row small,.event-row .date{font-size:12px}.event-frame{width:30%}.event-frame img{aspect-ratio:1.22}.event-row:after{width:26px;height:26px;font-size:19px}#total{font-size:12px;padding-left:3px}}
 
-#viewer button{color:white}#viewer .tools button{padding:9px;font-size:24px}#pages button{font-weight:700}#viewer .caption{max-height:30dvh;overflow:auto}#viewer .caption p{white-space:pre-line} .album-list .bar{flex-wrap:wrap}.album-list .event-row{border-bottom:1px solid #dbe5de}.album-list .event-frame{align-self:center} .album-list .event-row .date{display:inline-block;margin-bottom:3px}</style></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">PHOTO GALLERY</div><h1>함께한 순간들</h1><p>예배와 웃음, 사랑으로 채워가는 우리의 이야기</p></div></section><section><div class="container album-list"><div class=bar><nav id=filters aria-label="사진 분류"></nav><span id=total aria-live=polite></span></div><div id=grid></div><nav id=pages aria-label="사진첩 페이지"></nav></div></section></main>
-<dialog id=viewer aria-label="사진 크게 보기"><div class=tools><button id=exit aria-label="닫기">×</button><strong id=count></strong><button id=zoom aria-label="확대 또는 축소">＋</button><a id=save>사진 저장 ↓</a></div><div id=stage><img id=big draggable=false><button id=prev aria-label="이전 사진">‹</button><button id=next aria-label="다음 사진">›</button></div><div class=caption><b id=titleText></b><p id=desc></p><span id=meta></span></div></dialog>
+#pages button{font-weight:700}#viewer .caption{max-height:30dvh;overflow:auto}#viewer .caption p{white-space:pre-line} .album-list .bar{flex-wrap:wrap}.album-list .event-row{border-bottom:1px solid #dbe5de}.album-list .event-frame{align-self:center} .album-list .event-row .date{display:inline-block;margin-bottom:3px}</style></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">PHOTO GALLERY</div><h1>함께한 순간들</h1><p>예배와 웃음, 사랑으로 채워가는 우리의 이야기</p></div></section><section><div class="container album-list"><div class=bar><nav id=filters aria-label="사진 분류"></nav><span id=total aria-live=polite></span></div><div id=grid></div><nav id=pages aria-label="사진첩 페이지"></nav></div></section></main>
+<dialog id=viewer aria-label="사진 미리보기"><div id=stage><img id=big draggable=false></div><div class=tools><button id=prev aria-label="이전 사진">‹</button><strong id=count aria-live=polite></strong><button id=next aria-label="다음 사진">›</button><button id=zoom aria-label="확대 또는 축소">＋</button><button id=exit aria-label="닫기">×</button></div><div class=caption><b id=titleText></b><p id=desc></p><span id=meta></span></div></dialog>
 <footer class="site-footer"><div class="container"><div class="brand"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></div><div class="copyright">© 2026 모현소망교회. All rights reserved.</div></div></footer><script>(async()=>{
 const $=id=>document.getElementById(id)
 try{
@@ -63,14 +75,20 @@ function render(){
 }
 render()
 function paint(){let s=$('stage');x=Math.max(-s.clientWidth*(z-1)/2,Math.min(x,s.clientWidth*(z-1)/2));y=Math.max(-s.clientHeight*(z-1)/2,Math.min(y,s.clientHeight*(z-1)/2));$('big').style.transform='translate('+x+'px,'+y+'px) scale('+z+')';$('zoom').textContent=z>1?'−':'＋'}
-function show(){let i=seq[at],d=data[i];z=1;x=y=0;paint();$('big').src=$('save').href=d.src;$('save').download=(d.title||d.date)+'.'+(d.src.split('?')[0].split('.').pop()||'jpg');$('big').alt=$('titleText').textContent=d.title||cat(i);$('desc').textContent=d.text;$('meta').textContent=cat(i)+' · '+d.date;$('count').textContent=(at+1)+' / '+seq.length;$('prev').hidden=$('next').hidden=seq.length===1;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('big').animate([{opacity:.3,scale:.96},{opacity:1,scale:1}],220)}
+function show(){let i=seq[at],d=data[i];z=1;x=y=0;paint();$('big').src=d.src;$('big').alt=$('titleText').textContent=d.title||cat(i);$('desc').textContent=d.text;$('meta').textContent=cat(i)+' · '+d.date;$('count').textContent=(at+1)+' / '+seq.length;$('prev').hidden=$('next').hidden=seq.length===1;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('big').animate([{opacity:.3,scale:.96},{opacity:1,scale:1}],220)}
 function step(n){at=(at+n+seq.length)%seq.length;show()}
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('exit').onclick=()=>$('viewer').close();$('zoom').onclick=$('big').ondblclick=()=>{z=z>1?1:2;paint()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('exit').onclick=()=>$('viewer').close();$('zoom').onclick=$('big').ondblclick=()=>{z=z>1?1:1.25;paint()}
 $('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
+const viewer=$('viewer')
+viewer.addEventListener('click',e=>{
+ if(e.target!==viewer)return
+ const r=viewer.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()
+})
 let points=new Map(),start,dist,base,two;const stage=$('stage'),gap=()=>{let [a,b]=points.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 stage.onpointerdown=e=>{if(e.target.closest('button'))return;stage.setPointerCapture(e.pointerId);points.set(e.pointerId,e);if(points.size===1){start=e;two=false}else{two=true;dist=gap()||1;base=z}}
-stage.onpointermove=e=>{let p=points.get(e.pointerId);if(!p)return;points.set(e.pointerId,e);if(points.size===2)z=Math.min(5,Math.max(1,base*gap()/dist));else if(z>1){x+=e.clientX-p.clientX;y+=e.clientY-p.clientY}paint()}
-stage.onpointerup=e=>{if(!points.delete(e.pointerId)||two||z>1)return;let dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;if(dy>85&&dy>Math.abs(dx))$('viewer').close();else if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)}
+stage.onpointermove=e=>{let p=points.get(e.pointerId);if(!p)return;points.set(e.pointerId,e);if(points.size===2)z=Math.min(2,Math.max(1,base*gap()/dist));else if(z>1){x+=e.clientX-p.clientX;y+=e.clientY-p.clientY}paint()}
+stage.onpointerup=e=>{if(!points.delete(e.pointerId)||two||z>1)return;let dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;if(start.target===stage&&Math.hypot(dx,dy)<8)viewer.close();else if(dy>85&&dy>Math.abs(dx))$('viewer').close();else if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)}
 stage.onpointercancel=()=>points.clear()
 
 }catch(e){$('grid').textContent='사진을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'}
