@@ -251,3 +251,20 @@ body[data-msc]:is([data-msc="about"],[data-msc="sermons"],[data-msc="facilities"
 @media(max-width:900px){
  body[data-msc] main .unified-page-title{--title-size:cover}
 }
+
+/* Keep the title block aligned even when no subtitle is supplied. */
+body[data-msc] main :is(.unified-page-title,.menu-hero){
+ --subtitle-space:clamp(23.1px,2.64vw,28.05px);
+ min-height:calc(2 * clamp(38px,5.6vw,80px) + clamp(15px,4.2vw,19.5px) + clamp(37.5px,5vw,52.5px) + 22px + var(--subtitle-space));
+}
+body[data-msc] main :is(.unified-page-title,.menu-hero) .kicker{font-size:clamp(10px,2.8vw,13px)!important;font-weight:750!important;letter-spacing:.14em!important;line-height:1.5!important}
+body[data-msc] main :is(.unified-page-title,.menu-hero) h1{font-size:clamp(30px,4vw,42px)!important;font-weight:800!important;line-height:1.25!important;letter-spacing:-.035em!important}
+body[data-msc] main :is(.unified-page-title,.menu-hero) p{font-size:clamp(14px,1.6vw,17px)!important;line-height:1.65!important;font-weight:400!important}
+body[data-msc=facilities] main .icon-about-tabs a{font-weight:800!important}
+@media(max-width:820px){
+ body[data-msc] main :is(.unified-page-title,.menu-hero) p{font-size:14px!important;line-height:1.5!important}
+}
+@media(max-width:700px){
+ body[data-msc] main :is(.unified-page-title,.menu-hero){--subtitle-space:42px}
+}
+body[data-msc=menu] main .menu-hero{border:0!important}
