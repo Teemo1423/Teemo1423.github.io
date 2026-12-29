@@ -268,3 +268,29 @@ body[data-msc=facilities] main .icon-about-tabs a{font-weight:800!important}
  body[data-msc] main :is(.unified-page-title,.menu-hero){--subtitle-space:42px}
 }
 body[data-msc=menu] main .menu-hero{border:0!important}
+
+/* Desktop banner artwork stays within its native resolution. */
+@media(min-width:901px){
+body[data-msc="sunday-school-news"]{--wide-photo:url('/assets/site/wide/sunday-school-news.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="newcomers"]{--wide-photo:url('/assets/site/wide/newcomers.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="serving"]{--wide-photo:url('/assets/site/wide/serving.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="staff"]{--wide-photo:url('/assets/site/wide/staff.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="weekly-meditation"]{--wide-photo:url('/assets/site/wide/weekly-meditation.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="sarangbang-sharing"]{--wide-photo:url('/assets/site/wide/sarangbang-sharing.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="mission-support"]{--wide-photo:url('/assets/site/wide/mission-support.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="gallery"]{--wide-photo:url('/assets/site/wide/gallery.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="app-download"]{--wide-photo:url('/assets/site/wide/app-download.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="privacy"]{--wide-photo:url('/assets/site/wide/privacy.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="menu"]{--wide-photo:url('/assets/site/wide/menu.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc="choir"]{--wide-photo:url('/assets/site/wide/choir.webp');--photo-width:auto;--photo-height:100%;--blend:760px}
+body[data-msc=news]{--photo-width:min(100%,1600px);--blend:1100px}
+body[data-msc][data-msc] main :is(.unified-page-title,.menu-hero),
+body[data-msc=privacy] main>h1,body[data-msc=app-download] main .hero{
+ background-color:#10392e!important;
+ background-image:linear-gradient(90deg,#10392e max(0px,100% - var(--blend,min(65%,880px))),rgba(12,51,41,.78) max(60%,100% - 510px),rgba(10,40,31,.22)),var(--wide-photo,var(--title-photo,url('/assets/site/news-bible.webp')))!important;
+ background-size:100% 100%,var(--photo-width,min(65%,880px)) var(--photo-height,auto)!important;
+ background-position:center,var(--title-position,right center)!important;
+}
+body[data-msc=news] main .unified-page-title{background-position:center,right 52%!important}
+body[data-msc=app-download] main .hero{background-size:cover,cover!important}
+}
