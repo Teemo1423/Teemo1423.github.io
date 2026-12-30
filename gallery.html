@@ -38,7 +38,7 @@ body:has(#viewer[open]){overflow:hidden}
 #pages button{width:40px;height:40px;padding:0;border-radius:12px}
 #pages [aria-current]{color:white;background:#1e503f}
 #pages :disabled{opacity:.32;cursor:default}
-@media(max-width:700px){.bar{flex-wrap:wrap;gap:10px;margin:16px 0 10px}.event-row{gap:14px;padding:14px 0}.event-row b{font-size:16px;line-height:1.35}.event-row small,.event-row .date{font-size:12px}.event-frame{width:30%}.event-frame img{aspect-ratio:1.22}.event-row:after{width:26px;height:26px;font-size:19px}#total{font-size:12px;padding-left:3px}}
+@media(max-width:700px){#filters{width:100%;justify-content:space-between;gap:2px}#filters button{padding:8px clamp(3px,1.5vw,10px);font-size:clamp(12px,3.5vw,14px)}.bar{flex-wrap:wrap;gap:10px;margin:16px 0 10px}.event-row{gap:14px;padding:14px 0}.event-row b{font-size:16px;line-height:1.35}.event-row small,.event-row .date{font-size:12px}.event-frame{width:30%}.event-frame img{aspect-ratio:1.22}.event-row:after{width:26px;height:26px;font-size:19px}#total{font-size:12px;padding-left:3px}}
 
 #pages button{font-weight:700} .album-list .bar{flex-wrap:wrap}.album-list .event-row{border-bottom:1px solid #dbe5de}.album-list .event-frame{align-self:center} .album-list .event-row .date{display:inline-block;margin-bottom:3px}</style></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">PHOTO GALLERY</div><h1>함께한 순간들</h1><p>예배와 웃음, 사랑으로 채워가는 우리의 이야기</p></div></section><section><div class="container album-list"><div class=bar><nav id=filters aria-label="사진 분류"></nav><span id=total aria-live=polite></span></div><div id=grid></div><nav id=pages aria-label="사진첩 페이지"></nav></div></section></main>
 <dialog id=viewer aria-label="사진 미리보기. 사진 바깥을 누르거나 아래로 쓸어내리거나 Esc 키로 닫기"><div id=stage><img id=big draggable=false></div><div class=caption aria-live="polite" aria-atomic="true"><b id=titleText></b><p id=desc></p></div></dialog>
@@ -59,7 +59,7 @@ const dates=data.map(({date})=>{
  return year*10000+month*100+day
 })
 const order=data.map((_,i)=>i).sort((a,b)=>dates[b]-dates[a]||a-b)
-const cats=['전체','예배','교제','다음세대','행사','교회풍경'],cat=i=>({교회:'교회풍경',공동체:'교제'}[data[i].category]||data[i].category||'행사')
+const cats=['전체','예배','다음세대','행사·교제','교회풍경'],cat=i=>({교회:'교회풍경',공동체:'행사·교제',교제:'행사·교제',행사:'행사·교제'}[data[i].category]||data[i].category||'행사·교제')
 let page=1,filter='전체',seq=[],at=0,z=1,x=0,y=0
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=action;parent.append(b);return b}
 cats.filter(c=>c==='전체'||order.some(i=>cat(i)===c)).forEach(c=>btn($('filters'),c,()=>{filter=c;page=1;render()}))
