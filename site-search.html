@@ -3,29 +3,91 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검색 | 모현소망교회</title>
 <style>@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css");
 *{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#173e32;font:19px/1.65 SUIT,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}header div,main,.hero div{width:min(1080px,90%);margin:auto}header{background:#fffef9}header div,header a,form,.quick{display:flex;align-items:center}header div{height:86px;justify-content:space-between}a{color:inherit;text-decoration:none}header a{gap:10px;font-weight:750}header a:first-child{font-size:26px;font-weight:900;letter-spacing:-1px}header img{width:46px;height:50px;object-fit:contain}.hero{background:linear-gradient(90deg,#0a332b 8%,#103b30eb 38%,#103b3040),url('/assets/site/news-bible.webp') right center/cover #10392e;color:white;padding:62px 0 100px}.hero small{color:#b7dfcc;letter-spacing:.2em;font-weight:750;font-size:15px}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;line-height:1.25;margin:10px 0 14px}p{margin:0}.hero p{color:#eef6f1;font-size:21px}main{margin-top:-48px;padding-bottom:80px}form{gap:14px;background:white;padding:13px 14px 13px 28px;border-radius:22px;box-shadow:0 10px 30px #102c2114;border:1px solid #dae5dc}svg{width:28px;flex:none}input{font:inherit;font-size:22px;background:none;border:0;min-width:0;flex:1;color:inherit;padding:10px 2px}button{font:inherit;cursor:pointer;font-weight:750;border:0}form button{font-size:21px;background:#195642;color:white;border-radius:14px;padding:15px 44px}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #529981;outline-offset:3px}.quick{gap:10px;flex-wrap:wrap;margin:24px 0 46px;font-size:17px}.quick button{background:#e7f0ea;border-radius:30px;color:#245845;padding:7px 17px}.quick b{margin-right:6px}#status{font-weight:800;font-size:25px;letter-spacing:-.035em;padding-bottom:16px;border-bottom:2px solid #245843}ul{padding:0;list-style:none;margin:0}li{position:relative;padding:28px 52px 28px 4px;border-bottom:1px solid #ceded4;overflow-wrap:anywhere}li a,li strong{font-size:25px;font-weight:800;letter-spacing:-.03em}li a:after{content:'›';position:absolute;right:8px;top:28px;font-size:30px;color:#39745f}li a:hover{text-decoration:underline}li p{color:#475f56;margin-top:6px}.meta{color:#34735a;font-size:16px;font-weight:700;margin-bottom:6px}
-@media(max-width:700px){body{font-size:16px}header div{height:66px}header a:first-child{font-size:20px}header img{width:32px;height:39px}.hero{padding:36px 0 64px}.hero small{font-size:12px}.hero p{font-size:16px;max-width:275px}main{margin-top:-32px}form{border-radius:16px;gap:7px;padding:8px 8px 8px 13px}input{font-size:16px}svg{width:20px}form button{font-size:16px;padding:11px 17px;border-radius:11px}.quick{font-size:14px;gap:6px;margin:18px 0 32px}.quick button{padding:6px 10px}.quick b{display:none}#status,li a,li strong{font-size:20px}.meta{font-size:14px}li{padding:20px 0}li a{display:block;padding-right:20px}li a:after{top:35px;right:0}}</style></head>
+@media(max-width:700px){body{font-size:16px}header div{height:66px}header a:first-child{font-size:20px}header img{width:32px;height:39px}.hero{padding:36px 0 64px}.hero small{font-size:12px}.hero p{font-size:16px;max-width:275px}main{margin-top:-32px}form{border-radius:16px;gap:7px;padding:8px 8px 8px 13px}input{font-size:16px}svg{width:20px}form button{font-size:16px;padding:11px 17px;border-radius:11px}.quick{font-size:14px;gap:6px;margin:18px 0 32px}.quick button{padding:6px 10px}.quick b{display:none}#status,li a,li strong{font-size:20px}.meta{font-size:14px}li{padding:20px 0}li a{display:block;padding-right:20px}li a:after{top:35px;right:0}}#filters{margin:0 0 20px}#filters button{background:white;color:#255043;border:1px solid #ccdcd4;border-radius:20px;font-size:16px;margin:0 5px 7px 0;padding:7px 14px}#filters [aria-pressed=true]{background:#195642;color:white}mark{background:#d4f1de;color:#094734;font-weight:800}@media(max-width:700px){#filters button{font-size:14px;padding:7px 11px}}</style></head>
 <body><header><div><a href="/"><img src="/assets/site/logo.png" alt="">모현소망교회</a><a href="/">홈으로 <span aria-hidden="true">↗</span></a></div></header>
-<section class="hero"><div><small>CHURCH SEARCH</small><h1>교회 소식·설교 검색</h1><p>제목이나 본문, 날짜로 교회 소식과 설교를 찾아보세요.</p></div></section>
+<section class="hero"><div><small>CHURCH SEARCH</small><h1>종합 검색</h1><p>교역자와 부서, 예배 시간부터 소식과 사진까지 한곳에서 찾아보세요.</p></div></section>
 <main><form id="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg><input id="query" aria-label="검색어" type="search" maxlength="100" placeholder="검색어를 입력하세요"><button type="submit">검색</button></form>
 <div class="quick"><b>추천 검색어</b><button>주일학교</button><button>사랑방</button><button>성탄절</button><button>기도</button></div>
-<p id="status" role="status" aria-live="polite">검색 자료를 불러오는 중입니다.</p><ul id="results"></ul></main>
+<div id="filters" hidden><button>전체</button><button>교회 안내</button><button>예배·설교</button><button>교회 소식</button><button>조직·부서</button><button>사진첩</button></div><p id="status" role="status" aria-live="polite">검색 자료를 불러오는 중입니다.</p><ul id="results"></ul></main>
 <script>
 (() => {
 const local=location.protocol==='file:';
 const dataBase=local?'https://raw.githubusercontent.com/Teemo1423/Teemo1423.github.io/main/content/':'/content/';
 const siteBase=local?'https://mohyeonsomang.org/':'/';
 const form=document.querySelector('#search'), input=document.querySelector('#query'), status=document.querySelector('#status'), list=document.querySelector('#results');
-let rows=[], errors=[], loaded=false;
-const norm=s=>String(s||'').normalize('NFC').toLocaleLowerCase('ko');
-const sources=[['news.json','교회 소식'],['sermons.json','설교']];
 function isStory(n){return String(n.category||n.type||'').toLowerCase()==='story'||/모현소망 이야기|외부활동/.test(String(n.category||n.type||n.tags||''));}
   function urlFor(row){if(row.kind==='교회 소식') return siteBase+'news.html?category='+(isStory(row.item)?'story':'notice')+'&post='+encodeURIComponent(row.item.title||''); try{const u=new URL(row.item.video); if(u.protocol==='https:'&&(u.hostname==='youtu.be'||u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com'))) return u.href;}catch(e){} return '';}
-function render(){list.replaceChildren(); const q=input.value.trim(), words=norm(q).split(/\s+/).filter(Boolean); if(!loaded){status.textContent='검색 자료를 불러오는 중입니다.';return;} const found=!words.length?rows.slice(0,5):rows.filter(r=>{const n=r.item, hay=norm([n.title,n.subtitle,n.text,n.body,n.date].join(' '));return words.every(w=>hay.includes(w));}); status.textContent=(errors.length?'일부 자료를 불러오지 못했습니다. 새로고침해 주세요. ':'')+(words.length?'검색 결과 '+found.length+'건':'최근 교회 소식과 설교');
-found.forEach(r=>{const n=r.item, li=document.createElement('li'), meta=document.createElement('div'), title=document.createElement(urlFor(r)?'a':'strong'), desc=document.createElement('p'); meta.className='meta'; meta.textContent=r.kind+' · '+(n.date||'날짜 없음'); title.textContent=n.title||'제목 없음'; const url=urlFor(r); if(url) title.href=url; if(r.kind==='설교'&&url) title.textContent+=' (영상 보기)'; const content=String(n.body||n.text||n.subtitle||'').replace(/\s+/g,' ').trim(), pos=norm(content).indexOf(words[0]); desc.textContent=(pos>40?'…':'')+content.slice(Math.max(0,pos-40),Math.max(0,pos-40)+180)+(content.length>180?'…':''); li.append(meta,title,desc); list.append(li);});}
-document.querySelectorAll('.quick button').forEach(btn=>btn.onclick=()=>{input.value=btn.textContent;render()});
-input.addEventListener('input',()=>{if(!input.value)render()});
-form.addEventListener('submit',e=>{e.preventDefault();render();});
+const pages={serving:'섬기시는 분',staff:'담임목사 소개',about:'교회 소개',facilities:'시설 안내',visit:'오시는 길 주차 안내',worship:'예배시간 안내',transport:'차량 운행 안내',newcomers:'처음 오셨나요 새가족 안내','mission-support':'선교 후원','app-download':'앱 설치',privacy:'개인정보 처리방침',kwonsa:'권사회','men-mission':'남전도회','women-mission':'여전도회','young-adults':'청년부','sunday-school':'주일학교',choir:'성가대',sarangbang:'사랑방 모임 예배'};
+const sources={'news':'교회 소식',sermons:'설교','sunday-school':'주일학교 소식','sarangbang-sharing':'사랑방 나눔',meditation:'말씀 묵상','meditation-history':'말씀 묵상',gallery:'사진첩'};
+const rows=[],seen=new Set(),filters=document.querySelector('#filters');
+let category='전체',pending=0,errors=0;
+const norm=s=>s.normalize('NFC').toLowerCase().replace(/(\d{4})년/g,'$1').replace(/[\s·.\-/]/g,'');
+const plain=v=>Array.isArray(v)?v.map(plain).join(' '):v&&typeof v==='object'?Object.values(v).map(plain).join(' '):String(v||'');
+function add(group,kind,title,date,body,url){
+ const key=[kind,title,date].join('|');if(seen.has(key))return;seen.add(key);
+ rows.push({group,kind,title,date,body:body.replace(/\s+/g,' ').trim(),url,hay:norm([group,kind,title,date,body].join(' '))})
+}
+async function read(path,json){
+ const response=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout?.(15000)});
+ if(!response.ok)throw Error(path);
+ return json?response.json():response.text()
+}
+async function board(key){
+ const d=await read(dataBase+key+'.json',true);
+ const data=key==='sunday-school'?d.weekly:key==='meditation'?[d]:d;
+ for(const n of data){
+ if(!n||n.enabled===false||n.published===false||n.draft===true)continue;
+ let kind=sources[key],group='교회 소식',url;
+ if(key==='news'||key==='sermons'){
+ url=urlFor({kind,item:n});if(key==='news'&&isStory(n))kind='모현소망 이야기';
+ if(key==='sermons')group='예배·설교'
+ }else if(key==='gallery'){group='사진첩';url=siteBase+'gallery.html?photo='+encodeURIComponent(n.image||'')}
+ else{
+ const page=key.startsWith('meditation')?'weekly-meditation':key==='sunday-school'?'sunday-school-news':key;
+ group=page==='weekly-meditation'?'예배·설교':'조직·부서';
+ url=siteBase+page+'.html?date='+encodeURIComponent(n.date||'')
+ }
+ const body=['scripture','body','text','summary','subtitle','points','application','questions','meaning','activity','familyGuide','prayer','nextWeek','invitation','note'].map(k=>plain(n[k])).filter(Boolean);
+ add(group,kind,n.title||kind,n.date||'',Array.from(new Set(body)).join(' ')+(key==='gallery'?' '+(n.category||''):''),url)
+ }}
+async function page(key){
+ const url=siteBase+key+'.html',t=document.createElement('template');
+ t.innerHTML=await read(url,false);
+ const root=t.content.querySelector('main')||t.content;
+ root.querySelectorAll('script,style,nav,footer,header,svg,template,[hidden],noscript').forEach(e=>e.remove());
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),texts=[];
+ while(w.nextNode())texts.push(w.currentNode.nodeValue);
+ const group=['worship','transport'].includes(key)?'예배·설교':['kwonsa','men-mission','women-mission','young-adults','sunday-school','choir','sarangbang'].includes(key)?'조직·부서':'교회 안내';
+ add(group,group,pages[key],'',texts.join(' '),url)
+}
+function render(){
+ const q=input.value.trim(),words=q.split(/\s+/).map(norm).filter(Boolean);
+ const matches=rows.filter(r=>words.every(w=>r.hay.includes(w))).sort((a,b)=>Number(!b.date)-Number(!a.date)||b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'ko'));
+ const found=q?matches.filter(r=>category==='전체'||r.group===category):matches.filter(r=>r.date).slice(0,5);
+ filters.hidden=!q;
+ for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===category);
+ status.textContent=(pending?'검색 자료 불러오는 중… ':errors?'일부 자료를 불러오지 못했습니다. ':'')+(q?'검색 결과 '+found.length+'건':'최근 소식과 설교');
+ list.replaceChildren();
+ const parts=q.split(/\s+/).filter(Boolean).map(x=>x.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&'));
+ const re=q?new RegExp('('+parts.join('|')+')','ig'):null;
+ function paint(el,s){if(!re){el.textContent=s;return} s.split(re).forEach((v,i)=>{if(i%2){const m=document.createElement('mark');m.textContent=v;el.append(m)}else el.append(v)})}
+ for(const r of found){
+ const li=document.createElement('li'),meta=document.createElement('div'),a=document.createElement(r.url?'a':'strong'),p=document.createElement('p');
+ meta.className='meta';meta.textContent=r.kind+(r.date?' · '+r.date:'');
+ if(r.url)a.href=r.url;
+ paint(a,r.title+(r.kind==='설교'&&r.url?' (영상 보기)':''));
+ const start=Math.max(0,(re?r.body.search(re):0)-35);
+ paint(p,(start?'…':'')+r.body.slice(start,start+130)+(r.body.length>start+130?'…':''));
+ li.append(meta,a,p);list.append(li)
+ }}
+function search(){category='전체';history.replaceState(null,'',location.pathname+'?q='+encodeURIComponent(input.value.trim()));render()}
+for(const b of filters.children)b.onclick=()=>{category=b.textContent;render()};
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{input.value=b.textContent;search()});
+form.onsubmit=e=>{e.preventDefault();search()};
+input.oninput=()=>{if(!input.value)search()};
 input.value=new URLSearchParams(location.search).get('q')||'';
-Promise.allSettled(sources.map(async ([file,kind])=>{const response=await fetch(dataBase+file,{cache:'no-store'}); if(!response.ok) throw new Error(file); const data=await response.json(); if(!Array.isArray(data)) throw new Error(file); return data.filter(n=>n&&typeof n==='object').map(item=>({kind,item}));})).then(results=>{results.forEach((r,i)=>{if(r.status==='fulfilled') rows.push(...r.value); else errors.push(sources[i][0]);}); rows.sort((a,b)=>String(b.item.date||'').localeCompare(String(a.item.date||''))); loaded=true; render();});
+const jobs=[...Object.keys(sources).map(board),...Object.keys(pages).map(page)];
+pending=jobs.length;
+jobs.forEach(j=>j.catch(()=>errors++).finally(()=>{pending--;if(!pending||pending%6===0)render()}));
 })();
 </script></body></html>
