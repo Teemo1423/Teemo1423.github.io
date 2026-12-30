@@ -17,14 +17,14 @@ const siteBase=local?'https://mohyeonsomang.org/':'/';
 const form=document.querySelector('#search'), input=document.querySelector('#query'), status=document.querySelector('#status'), list=document.querySelector('#results');
 function isStory(n){return String(n.category||n.type||'').toLowerCase()==='story'||/모현소망 이야기|외부활동/.test(String(n.category||n.type||n.tags||''));}
   function urlFor(row){if(row.kind==='교회 소식') return siteBase+'news.html?category='+(isStory(row.item)?'story':'notice')+'&post='+encodeURIComponent(row.item.title||''); try{const u=new URL(row.item.video); if(u.protocol==='https:'&&(u.hostname==='youtu.be'||u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com'))) return u.href;}catch(e){} return '';}
-const pages={serving:'섬기시는 분',staff:'담임목사 소개',about:'교회 소개',facilities:'시설 안내',visit:'오시는 길 주차 안내',worship:'예배시간 안내',transport:'차량 운행 안내',newcomers:'처음 오셨나요 새가족 안내','mission-support':'선교 후원','app-download':'앱 설치',privacy:'개인정보 처리방침',kwonsa:'권사회','men-mission':'남전도회','women-mission':'여전도회','young-adults':'청년부','sunday-school':'주일학교',choir:'성가대',sarangbang:'사랑방 모임 예배'};
+const pages={index:'모현소망교회 홈',menu:'전체 메뉴','christmas-invitation-2026':'2026년 성탄절 초대장',serving:'섬기시는 분',staff:'담임목사 소개',about:'교회 소개',facilities:'시설 안내',visit:'오시는 길',worship:'예배시간 안내',transport:'차량 운행 안내',newcomers:'처음 오셨나요 새가족 안내','mission-support':'선교 후원','app-download':'앱 설치',privacy:'개인정보 처리방침',kwonsa:'권사회','men-mission':'남전도회','women-mission':'여전도회','young-adults':'청년부','sunday-school':'주일학교',choir:'성가대',sarangbang:'사랑방 모임 예배'};
 const sources={'news':'교회 소식',sermons:'설교','sunday-school':'주일학교 소식','sarangbang-sharing':'사랑방 나눔',meditation:'말씀 묵상','meditation-history':'말씀 묵상',gallery:'사진첩'};
 const rows=[],seen=new Set(),filters=document.querySelector('#filters');
 let category='전체',pending=0,errors=0;
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/(\d{4})년/g,'$1').replace(/[\s·.\-/]/g,'');
 const plain=v=>Array.isArray(v)?v.map(plain).join(' '):v&&typeof v==='object'?Object.values(v).map(plain).join(' '):String(v||'');
 function add(group,kind,title,date,body,url){
- const key=[kind,title,date].join('|');if(seen.has(key))return;seen.add(key);
+ const key=[kind,title,date,url].join('|');if(seen.has(key))return;seen.add(key);
  rows.push({group,kind,title,date,body:body.replace(/\s+/g,' ').trim(),url,hay:norm([group,kind,title,date,body].join(' '))})
 }
 async function read(path,json){
@@ -32,34 +32,64 @@ async function read(path,json){
  if(!response.ok)throw Error(path);
  return json?response.json():response.text()
 }
+const extra=name=>read(dataBase+name+'.json',true).catch(()=>{errors++;return {}});
+const siteData=extra('site'),churchData=extra('church-info'),pastorData=extra('staff');
 const departments=read(dataBase+'ministry-groups.json',true).catch(()=>{errors++;return []});
 const schoolData=read(dataBase+'sunday-school.json',true);
 async function board(key){
  const d=key==='sunday-school'?await schoolData:await read(dataBase+key+'.json',true);
  const data=key==='sunday-school'?d.weekly:key==='meditation'?[d]:d;
- for(const n of data){
+ if(key==='sermons'){
+  const numericDate=x=>Number(String(x.date||'').replace(/\D/g,'').slice(0,8))||0;
+  data.sort((a,b)=>numericDate(b)-numericDate(a));
+ }
+ for(const [position,n] of data.entries()){
  if(!n||n.enabled===false||n.published===false||n.draft===true)continue;
  let kind=sources[key],group='교회 소식',url;
  if(key==='news'||key==='sermons'){
  url=urlFor({kind,item:n});if(key==='news'&&isStory(n))kind='모현소망 이야기';
- if(key==='sermons')group='예배·설교'
+ if(key==='sermons'){group='예배·설교';if(!url)url=siteBase+'sermons.html#sermon-'+position}
  }else if(key==='gallery'){group='사진첩';url=siteBase+'gallery.html?photo='+encodeURIComponent(n.image||'')}
  else{
  const page=key.startsWith('meditation')?'weekly-meditation':key==='sunday-school'?'sunday-school-news':key;
  group=page==='weekly-meditation'?'예배·설교':'조직·부서';
  url=siteBase+page+'.html?date='+encodeURIComponent(n.date||'')
  }
- const body=['scripture','body','text','summary','subtitle','points','application','questions','meaning','activity','familyGuide','prayer','nextWeek','invitation','note'].map(k=>plain(n[k])).filter(Boolean);
+ const body=['label','scripture','body','text','summary','subtitle','points','application','questions','meaning','activity','familyGuide','prayer','nextWeek','invitation','note','imageCredit','mediaCredit'].map(k=>plain(n[k])).filter(Boolean);
  add(group,kind,n.title||kind,n.date||'',Array.from(new Set(body)).join(' ')+(key==='gallery'?' '+(n.category||''):''),url)
  }}
 async function page(key){
  const url=siteBase+key+'.html',t=document.createElement('template');
  t.innerHTML=await read(url,false);
  const root=t.content.querySelector('main')||t.content;
+ if(key==='facilities')root.querySelectorAll('.fac-panel[data-panel]').forEach(panel=>{
+  const floor=panel.dataset.panel;
+  if(/^[123]$/.test(floor))add('교회 안내','시설 안내',floor+'층 시설 안내','',Array.from(panel.querySelectorAll('h2,.fac-room')).map(el=>el.textContent.trim()).join(' '),url+'?floor='+floor);
+  panel.remove()
+ });
+ const site=await siteData;
+ root.querySelectorAll('[data-site-text]').forEach(el=>{
+  const field=el.dataset.siteText;
+  if(['aboutText','address','phone','pastor'].includes(field)&&site[field])el.textContent=site[field]
+ });
  root.querySelectorAll('script,style,nav,footer,header,svg,template,[hidden],noscript').forEach(e=>e.remove());
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),texts=[];
  while(w.nextNode())texts.push(w.currentNode.nodeValue);
  const group=['worship','transport'].includes(key)?'예배·설교':['kwonsa','men-mission','women-mission','young-adults','sunday-school','choir','sarangbang'].includes(key)?'조직·부서':'교회 안내';
+ const church=await churchData;
+ if(key==='visit')texts.unshift('교통 · 주차 문의');
+ if(key==='index')texts.unshift(site.churchName,site.churchNameEn,site.slogan,site.sloganVerse,site.heroTitle,site.heroText);
+ if(key==='staff'){
+  const p=await pastorData;
+  texts.unshift('담임목사 인사말',p.pastorName,p.role,p.intro||site.pastorMessage,'약력',plain(p.bio),p.quote,'목회 방향',plain(p.vision),p.direction)
+ }
+ if(key==='worship')texts.unshift(...(site.worship||[]).map(item=>item.name+' '+item.time));
+ if(key==='about')texts.unshift('사명 선언문',plain(church.missionStatement),site.denomination);
+ if(key==='mission-support')texts.unshift(church.supportIntro,plain(church.supportItems));
+ if(key==='transport'&&church.transport){
+  const t=church.transport;
+  texts.unshift('차량 운행 신청',t.title,t.text,'담당자',...[t.contact,t.contact2].map(v=>String(v||'').replace(/\d[\d\s-]*$/,'')))
+ }
  if(group==='조직·부서'){
   const school=key==='sunday-school';
   const info=school?await schoolData:(await departments).find(item=>item.slug===key);
@@ -73,9 +103,9 @@ async function page(key){
  add(group,group,pages[key],'',texts.join(' '),url)
 }
 function render(){
- const q=input.value.trim(),words=q.split(/\s+/).map(norm).filter(Boolean);
- const matches=rows.filter(r=>words.every(w=>r.hay.includes(w))).sort((a,b)=>Number(!b.date)-Number(!a.date)||b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'ko'));
- const found=q?matches.filter(r=>category==='전체'||r.group===category):matches.filter(r=>r.date).slice(0,5);
+ const q=input.value.trim(),words=q.replace(/(\d{4})년\s*(\d{1,2})월(?:\s*(\d{1,2})일)?/g,(_,y,m,d)=>y+m.padStart(2,'0')+(d||'').padStart(d?2:0,'0')).split(/\s+/).map(norm).filter(Boolean);
+ const matches=rows.filter(r=>words.every(w=>w==='주차'?r.hay.replace(/\d주차/g,'').includes(w):r.hay.includes(w))).sort((a,b)=>(q?Number(norm(b.title).includes(norm(q)))-Number(norm(a.title).includes(norm(q))):0)||Number(!b.date)-Number(!a.date)||b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'ko'));
+ const found=q&&!words.length?[]:q?matches.filter(r=>category==='전체'||r.group===category):matches.filter(r=>r.date).slice(0,5);
  filters.hidden=!q;
  for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===category);
  status.textContent=(pending?'검색 자료 불러오는 중… ':errors?'일부 자료를 불러오지 못했습니다. ':'')+(q?'검색 결과 '+found.length+'건':'최근 소식과 설교');
@@ -87,7 +117,7 @@ function render(){
  const li=document.createElement('li'),meta=document.createElement('div'),a=document.createElement(r.url?'a':'strong'),p=document.createElement('p');
  meta.className='meta';meta.textContent=r.kind+(r.date?' · '+r.date:'');
  if(r.url)a.href=r.url;
- paint(a,r.title+(r.kind==='설교'&&r.url?' (영상 보기)':''));
+ paint(a,r.title+(r.kind==='설교'&&r.url.startsWith('https://')?' (영상 보기)':''));
  const start=Math.max(0,(re?r.body.search(re):0)-35);
  paint(p,(start?'…':'')+r.body.slice(start,start+130)+(r.body.length>start+130?'…':''));
  li.append(meta,a,p);list.append(li)
@@ -98,6 +128,9 @@ document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{input.value
 form.onsubmit=e=>{e.preventDefault();search()};
 input.oninput=()=>{if(!input.value)search()};
 input.value=new URLSearchParams(location.search).get('q')||'';
+for(const [slug,group,title] of [
+ ['news','교회 소식','교회소식 · 주보 · 공지 · 모현소망 이야기'],['gallery','사진첩','사진첩 · 함께한 순간들'],['sermons','예배·설교','주일예배 설교'],['weekly-meditation','예배·설교','말씀 묵상'],['sarangbang-sharing','조직·부서','사랑방 나눔'],['sunday-school-news','조직·부서','주일학교 소식']
+])add(group,group,title,'','전체 목록 보기',siteBase+slug+'.html');
 const jobs=[...Object.keys(sources).map(board),...Object.keys(pages).map(page)];
 pending=jobs.length;
 jobs.forEach(j=>j.catch(()=>errors++).finally(()=>{pending--;if(!pending||pending%6===0)render()}));
