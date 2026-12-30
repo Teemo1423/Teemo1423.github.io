@@ -40,7 +40,10 @@ body:has(#viewer[open]){overflow:hidden}
 #pages :disabled{opacity:.32;cursor:default}
 @media(max-width:700px){#filters{width:100%;justify-content:space-between;gap:2px}#filters button{padding:8px clamp(3px,1.5vw,10px);font-size:clamp(12px,3.5vw,14px)}.bar{flex-wrap:wrap;gap:10px;margin:16px 0 10px}.event-row{gap:14px;padding:14px 0}.event-row b{font-size:16px;line-height:1.35}.event-row small,.event-row .date{font-size:12px}.event-frame{width:30%}.event-frame img{aspect-ratio:1.22}.event-row:after{width:26px;height:26px;font-size:19px}#total{font-size:12px;padding-left:3px}}
 
-#pages button{font-weight:700} .album-list .bar{flex-wrap:wrap}.album-list .event-row{border-bottom:1px solid #dbe5de}.album-list .event-frame{align-self:center} .album-list .event-row .date{display:inline-block;margin-bottom:3px}</style></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">PHOTO GALLERY</div><h1>함께한 순간들</h1><p>예배와 웃음, 사랑으로 채워가는 우리의 이야기</p></div></section><section><div class="container album-list"><div class=bar><nav id=filters aria-label="사진 분류"></nav><span id=total aria-live=polite></span></div><div id=grid></div><nav id=pages aria-label="사진첩 페이지"></nav></div></section></main>
+#pages button{font-weight:700} .album-list .bar{flex-wrap:wrap}.album-list .event-row{border-bottom:1px solid #dbe5de}.album-list .event-frame{align-self:center} .album-list .event-row .date{display:inline-block;margin-bottom:3px} 
+.event-frame,.event-frame img,#stage,#big{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.event-frame img,#big{pointer-events:none}
+</style></head><body data-msc="gallery"><header class="site-header"><div class="container nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></a><nav class="navlinks"><a href="/">홈</a><a href="/about.html">교회소개</a><a href="/worship.html">예배안내</a><a href="/sermons.html">설교</a><a href="/news.html">소식</a><a class="active" href="/gallery.html">사진첩</a><a href="/visit.html">오시는 길</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="kicker">PHOTO GALLERY</div><h1>함께한 순간들</h1><p>예배와 웃음, 사랑으로 채워가는 우리의 이야기</p></div></section><section><div class="container album-list"><div class=bar><nav id=filters aria-label="사진 분류"></nav><span id=total aria-live=polite></span></div><div id=grid></div><nav id=pages aria-label="사진첩 페이지"></nav></div></section></main>
 <dialog id=viewer aria-label="사진 미리보기. 사진 바깥을 누르거나 아래로 쓸어내리거나 Esc 키로 닫기"><div id=stage><img id=big draggable=false></div><div class=caption aria-live="polite" aria-atomic="true"><b id=titleText></b><p id=desc></p></div></dialog>
 <footer class="site-footer"><div class="container"><div class="brand"><img class="brand-logo" src="/assets/site/logo.png" alt="모현소망교회 공식 로고"><span class="brand-copy"><small>MOHYEON SOMANG CHURCH</small><strong>모현소망교회</strong></span></div><div class="copyright">© 2026 모현소망교회. All rights reserved.</div></div></footer><script>(async()=>{
 const $=id=>document.getElementById(id)
@@ -77,7 +80,7 @@ function render(){
  g.replaceChildren();nav.replaceChildren()
  ids.slice((page-1)*5,page*5).forEach(i=>{
  let d=data[i],b=btn(g,'',()=>{seq=ids;at=ids.indexOf(i);$('viewer').showModal();show()})
- b.className='event-row';b.innerHTML='<span class="event-frame"><img alt=""></span><span class="details"><span class="date"></span><b></b><span class="summary"></span></span>'
+ b.className='event-row';b.innerHTML='<span class="event-frame"><img draggable="false" alt=""></span><span class="details"><span class="date"></span><b></b><span class="summary"></span></span>'
  b.querySelector('img').src=d.src;b.querySelector('img').loading='lazy';b.querySelector('.summary').textContent=preview(d.text);b.querySelector('b').textContent=d.title;b.querySelector('.date').textContent=d.date+' · '+cat(i)
  })
  if(pages>1)for(let j=0;j<=pages+1;j++){
@@ -90,7 +93,18 @@ render()
 function paint(){let s=$('stage');x=Math.max(-s.clientWidth*(z-1)/2,Math.min(x,s.clientWidth*(z-1)/2));y=Math.max(-s.clientHeight*(z-1)/2,Math.min(y,s.clientHeight*(z-1)/2));$('big').style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
 function show(){let i=seq[at],d=data[i];z=1;x=y=0;paint();$('big').src=d.src;$('big').alt=$('titleText').textContent=d.title||cat(i);$('desc').textContent=d.text;$('desc').parentElement.scrollTop=0;viewer.scrollTop=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('big').animate([{opacity:.3,scale:.96},{opacity:1,scale:1}],220)}
 function step(n){at=(at+n+seq.length)%seq.length;show()}
-$('big').ondblclick=()=>{z=z>1?1:1.25;paint()}
+for(const root of [$('grid'),$('stage')]){
+ for(const type of ['contextmenu','dragstart']){
+  root.addEventListener(type,e=>{
+   if(e.target.closest('.event-frame,#stage'))e.preventDefault()
+  })
+ }
+}
+function insidePhoto(e){
+ const r=$('big').getBoundingClientRect()
+ return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
+}
+$('stage').ondblclick=e=>{if(!insidePhoto(e))return;z=z>1?1:1.25;paint()}
 $('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
 const viewer=$('viewer')
 viewer.addEventListener('click',e=>{
@@ -100,7 +114,7 @@ viewer.addEventListener('click',e=>{
 let points=new Map(),start,dist,base,two;const stage=$('stage'),gap=()=>{let [a,b]=points.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 stage.onpointerdown=e=>{if(e.target.closest('button'))return;stage.setPointerCapture(e.pointerId);points.set(e.pointerId,e);if(points.size===1){start=e;two=false}else{two=true;dist=gap()||1;base=z}}
 stage.onpointermove=e=>{let p=points.get(e.pointerId);if(!p)return;points.set(e.pointerId,e);if(points.size===2)z=Math.min(2,Math.max(1,base*gap()/dist));else if(z>1){x+=e.clientX-p.clientX;y+=e.clientY-p.clientY}paint()}
-stage.onpointerup=e=>{if(!points.delete(e.pointerId)||two||z>1)return;let dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;if(start.target===stage&&Math.hypot(dx,dy)<8)viewer.close();else if(dy>85&&dy>Math.abs(dx))$('viewer').close();else if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)}
+stage.onpointerup=e=>{if(!points.delete(e.pointerId)||two||z>1)return;let dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;if(start.target===stage&&!insidePhoto(start)&&Math.hypot(dx,dy)<8)viewer.close();else if(dy>85&&dy>Math.abs(dx))$('viewer').close();else if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)}
 stage.onpointercancel=()=>points.clear()
 const photoKey=new URLSearchParams(location.search).get('photo')
 if(photoKey){
