@@ -56,8 +56,29 @@
     Array.prototype.forEach.call(pager.querySelectorAll('button[data-p]:not(:disabled)'),function(b){b.onclick=function(){page=Number(b.getAttribute('data-p'));render()}});
   }
   tabs.forEach(function(t){t.onclick=function(){filter=t.getAttribute('data-filter')||'all';page=1;render()}});
-  var params0=new URLSearchParams(location.search),q=params0.get('category'),wanted0=params0.get('post'),date0=params0.get('date');if(q==='story'||q==='notice')filter=q;else if(wanted0)filter='notice';
-  fetch('/content/news.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('news');return r.json()}).then(function(data){items=Array.isArray(data)?data:[];if(date0&&/^\d{4}-\d{2}-\d{2}$/.test(date0)){var match=items.find(function(n){return String(n.date||'').replace(/-/g,'.')===date0.replace(/-/g,'.')&&!isStory(n)&&/교회\s*소식/.test(String(n.title||''))});if(match){wanted0=String(match.title);filter='notice';history.replaceState(null,'','/news.html?category=notice&post='+encodeURIComponent(wanted0))}}if(wanted0){if(q==='story'||q==='notice')filter=q;else filter='notice';var list=current(),idx=list.findIndex(function(n){return String(n.title||'')===wanted0});if(idx>=0)page=Math.floor(idx/PER_PAGE)+1}render()}).catch(function(e){console.error(e);box.innerHTML='<div class="news-empty">교회소식을 불러오지 못했습니다.</div>'});
+  var params0=new URLSearchParams(location.search),q=params0.get('category'),wanted0=params0.get('post')||params0.get('amp;post'),date0=params0.get('date');if(q==='story'||q==='notice')filter=q;else if(wanted0)filter='notice';
+  fetch('/content/news.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('news');return r.json()}).then(function(data){items=Array.isArray(data)?data:[];if(wanted0){
+      var raw=wanted0;
+      for(var i=0;i<5;i++){
+        if(items.some(function(n){return n.title===raw}))break;
+        var next;
+        try{next=decodeURIComponent(raw)}catch(e){next=raw.replace(/%25/gi,'%')}
+        if(next===raw)break;
+        raw=next;
+      }
+      function normalizeTitle(t){return String(t||'').normalize('NFC').replace(/[+\s]+/g,' ').trim()}
+      var key=normalizeTitle(raw);
+      var linked=items.find(function(n){return n.title===raw})||items.find(function(n){return normalizeTitle(n.title)===key});
+      if(!linked && (key==='watchnight2026'||/^2026\s*[–—~-]\s*2027\s*송구영신예배\s*안내$/.test(key))){
+        linked=items.find(function(n){return n.date==='2026.12.30'&&/송구영신예배/.test(n.title)})
+      }
+      if(linked){wanted0=linked.title;q=isStory(linked)?'story':'notice';date0=null}
+    }
+    if(!wanted0&&date0&&/^\d{4}-\d{2}-\d{2}$/.test(date0)){var match=items.find(function(n){return String(n.date||'').replace(/-/g,'.')===date0.replace(/-/g,'.')&&!isStory(n)&&/교회\s*소식/.test(String(n.title||''))});if(!match){
+      var sameDay=items.filter(function(n){return !isStory(n)&&String(n.date||'').replace(/-/g,'.')===date0.replace(/-/g,'.')});
+      if(sameDay.length===1)match=sameDay[0]
+    }
+    if(match){wanted0=String(match.title);filter='notice';history.replaceState(null,'','/news.html?category=notice&post='+encodeURIComponent(wanted0))}}if(wanted0){if(q==='story'||q==='notice')filter=q;else filter='notice';var list=current(),idx=list.findIndex(function(n){return String(n.title||'')===wanted0});if(idx>=0)page=Math.floor(idx/PER_PAGE)+1}render()}).catch(function(e){console.error(e);box.innerHTML='<div class="news-empty">교회소식을 불러오지 못했습니다.</div>'});
 })();
 </script><script src="/js/nav-dropdowns.js?v=1218-details"></script><!-- deployment-refresh:2026-10-06 -->
 </body></html>
