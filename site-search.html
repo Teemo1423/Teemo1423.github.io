@@ -32,8 +32,10 @@ async function read(path,json){
  if(!response.ok)throw Error(path);
  return json?response.json():response.text()
 }
+const departments=read(dataBase+'ministry-groups.json',true).catch(()=>{errors++;return []});
+const schoolData=read(dataBase+'sunday-school.json',true);
 async function board(key){
- const d=await read(dataBase+key+'.json',true);
+ const d=key==='sunday-school'?await schoolData:await read(dataBase+key+'.json',true);
  const data=key==='sunday-school'?d.weekly:key==='meditation'?[d]:d;
  for(const n of data){
  if(!n||n.enabled===false||n.published===false||n.draft===true)continue;
@@ -58,6 +60,16 @@ async function page(key){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),texts=[];
  while(w.nextNode())texts.push(w.currentNode.nodeValue);
  const group=['worship','transport'].includes(key)?'예배·설교':['kwonsa','men-mission','women-mission','young-adults','sunday-school','choir','sarangbang'].includes(key)?'조직·부서':'교회 안내';
+ if(group==='조직·부서'){
+  const school=key==='sunday-school';
+  const info=school?await schoolData:(await departments).find(item=>item.slug===key);
+  if(info?.visible===false)return;
+  if(info){
+   const leader=school?String(info.contact||'').replace(/01[016789][- ]?\d{3,4}[- ]?\d{4}/g,'').trim():info.leader;
+   const fields=['subtitle','intro','target','schedule','time','place','scripture','activities','prayer'];
+   texts.unshift(leader?'담당자 '+leader:'',...fields.map(k=>plain(info[k])));
+  }
+ }
  add(group,group,pages[key],'',texts.join(' '),url)
 }
 function render(){
