@@ -2,12 +2,13 @@
   let ministryGroups=[];
   const editors=[
     {page:'sarangbangEdit',slug:'sarangbang',label:'사랑방 모임',desc:'사랑방 모임 페이지의 소개·모임 정보·대표 이미지를 관리합니다.'},
+    {page:'kwonsaEdit',slug:'kwonsa',label:'권사회',desc:'권사회 소개와 회장, 모임 정보 및 사진을 관리합니다.'},
     {page:'menMissionEdit',slug:'men-mission',label:'남전도회',desc:'남전도회 페이지의 소개·모임 정보·대표 이미지를 관리합니다.'},
     {page:'womenMissionEdit',slug:'women-mission',label:'여전도회',desc:'여전도회 페이지의 소개·모임 정보·대표 이미지를 관리합니다.'},
     {page:'choirEdit',slug:'choir',label:'성가대',desc:'성가대 페이지의 소개·모임 정보·대표 이미지를 관리합니다.'},
     {page:'youngAdultsEdit',slug:'young-adults',label:'청년부',desc:'청년부 페이지의 소개·모임 정보·대표 이미지를 관리합니다.'}
   ];
-  const pageForSlug=slug=>slug==='sarangbang'?'/sarangbang.html':slug==='men-mission'?'/men-mission.html':slug==='women-mission'?'/women-mission.html':slug==='choir'?'/choir.html':slug==='young-adults'?'/young-adults.html':'/ministries.html';
+  const pageForSlug=slug=>slug==='sarangbang'?'/sarangbang.html':slug==='kwonsa'?'/kwonsa.html':slug==='men-mission'?'/men-mission.html':slug==='women-mission'?'/women-mission.html':slug==='choir'?'/choir.html':slug==='young-adults'?'/young-adults.html':'/ministries.html';
   const norm=()=>{if(!Array.isArray(ministryGroups))ministryGroups=[]};
   const getItem=slug=>{norm();let x=ministryGroups.find(v=>v.slug===slug);if(!x){const def=editors.find(e=>e.slug===slug);x={slug,name:def?.label||'새 사역',label:'MINISTRY',subtitle:'',intro:'',target:'',schedule:'',place:'',leader:'',contact:'',scripture:'',activities:'',prayer:'',image:'',visible:true};ministryGroups.push(x)}return x};
 
@@ -23,11 +24,12 @@
     const ed=document.getElementById('editor');if(!ed)return;
     ed.querySelector('[data-page="ministryGroups"]')?.remove();
     editors.forEach(e=>{
-      if(ed.querySelector(`[data-page="${e.page}"]`))return;
+      if(ed.querySelector(`.page[data-page="${e.page}"]`))return;
       const s=document.createElement('section');s.className='page';s.dataset.page=e.page;s.innerHTML=`<div id="${e.page}Root"></div>`;ed.insertBefore(s,ed.querySelector('.savebar')||null);
     });
   }
   function editorMeta(page){return editors.find(e=>e.page===page)};
+  window.openMinistryEditor=openEditor;
   function openEditor(page){
     const meta=editorMeta(page);if(!meta)return;
     currentPage=page;
